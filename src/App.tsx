@@ -225,7 +225,7 @@ export function App() {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const allPresets = useMemo<PresetItem[]>(
-    () => [...PRESETS, ...customPresets],
+    () => [...customPresets, ...PRESETS],
     [customPresets]
   );
 
@@ -513,7 +513,7 @@ export function App() {
         };
 
         customSourcesRef.current.set(createdPreset.id, source);
-        setCustomPresets((prev) => [...prev, createdPreset]);
+        setCustomPresets((prev) => [createdPreset, ...prev]);
 
         loadSeqRef.current += 1;
         setActivePresetId(createdPreset.id);

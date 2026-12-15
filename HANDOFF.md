@@ -2,7 +2,7 @@
 
 ## 1. Workspaces & Live Deployment
 - **Live Production URL**: `https://christ-is-ascii.pages.dev/`
-- **Cloudflare Pages Project**: `christ-is-ascii` (production branch: `main`, account: `oomungvarma@gmail.com`)
+- **Cloudflare Pages Project**: `christ-is-ascii` (production branch: `main`, maintainer: `ovco`)
 - **Active Local Dev Repo**: `C:\Users\oomun\.gemini\antigravity\scratch\christ-is-ascii`
 - **Google Drive Clean Mirror**: `g:\My Drive\CHRIST IS ASCii` (clean source, `public/`, `scripts/`, `dist/`, `HANDOFF.md` — **never** place `node_modules` or `.git` in Google Drive, as Drive's virtual mount breaks `npm` file locks and Vite HMR)
 
@@ -45,7 +45,7 @@ Stack: **React 18 + TypeScript 5.9 + Vite 7 + custom CSS tokens** (`src/index.cs
   - Probes `navigator.gpu.requestAdapter({ powerPreference: 'high-performance' })` -> `requestDevice()` -> initializes `WebGpuAsciiEngine` (`[WEBGPU // WGSL]`).
   - Automatically falls back to `WebGl2AsciiEngine` (`[WEBGL2]`) with full shader & Navier-Stokes/FLIP FBO parity if WebGPU is unavailable or shader/device initialization fails.
 - **Calibrated Startup & Reset Defaults (`src/config/defaults.ts`)**:
-  - **Hero Specimen**: `DEFAULT_PRESET_ID = 'sinai-christ-pantocrator'` (`CIA-09` *Christ Pantocrator*, 6th-century Mount Sinai icon).
+  - **Hero Specimen**: `DEFAULT_PRESET_ID = 'sinai-christ-pantocrator'` (`CIA-009` *Christ Pantocrator*, 6th-century Mount Sinai icon; startup Page 1).
   - **High-Clarity Micrography**: `cellSize: 6px` (`CONFIG_RANGES.cellSize: 4–22px`, ~`19,162` live cells on the `1440×900` Dual-Rail stage and `27,000+` in Zen / collapsed-rail views), `ditherMode: 'bayer8'` (`D-01`), `glyphSet: 'micro-ascii'` (`G-01`), `paletteId: 'tau-ceti'` (`TAU CETI // LIME`), `themeMode: 'dark'`, `sourceChroma: 0.72` (`72%`), `edgeStrength: 0.12` (`DETAIL 12%`), `contrast: 1.08`, `brightness: +0.08` (`TONE 50%`), `invert: false`, `nearestFilter: false`.
   - **Calibrated Shockwave, Parametric Cross & Fluid Field**: `forceMode: 'shockwave'` (`W-15` **Shockwave**), `brushShape: 'cross'` (`S-02` **Cross**, `crossProportion: 0.72` [`72% CHR`], `crossThickness: 0.10` [`10%`]), `forceRadius: 0.14` (`SIZE 14%`), `brushHardness: 0.30` (`HARDNESS 30%`), `forceStrength: 0.10`, `displacement: 0.20` (`INTENSITY 20%`), `turbulence: 0.30` (`TURBULENCE 30%`, `damping: 0.72`, `waveSpeed: 1.00`), `shimmerIntensity: 0.35`, `chromaSplit: 0.38` (`OPTICS 38%`), `ambientMotion: false` (`AMBIENT` off).
   - **Consolidated Intuitive Macro Dials (`src/config/defaults.ts`)**: Stateless macro helpers couple low-level shader physics into human-readable studio dials while keeping every raw parameter preserved in `AsciiConfig` (`Reset` and slider-label double-click pull directly from `DEFAULT_CONFIG`):
@@ -94,8 +94,14 @@ Stack: **React 18 + TypeScript 5.9 + Vite 7 + custom CSS tokens** (`src/index.cs
      - **Unified Magnetic Camera Rig (Hover + Click-Drag Pivot + Instant `WASD`)**: Near-critical restoring spring (`k = 36`, `c = 10.8`) integrates passive hover parallax (`±2.4°` yaw, `±1.8°` pitch, suppressed under `prefers-reduced-motion: reduce`), bolder click-drag magnetic pivot (`±7.7°` yaw, `±6.0°` pitch + drag-anchor offset + velocity lean), and additive **`WASD`** tilt (`W` `-8.0°` / `S` `+8.0°` pitch, `A` `-10.0°` / `D` `+10.0°` yaw, coupled roll up to `±2.4°`), always returning magnetically to `(0, 0, 0)` on release/leave/Calm. Capture-phase `keydown`/`keyup` with narrow `isEditableTarget` allow-listing guarantees **`WASD` works immediately on load and even while range sliders or buttons are focused**. The top-left `3D` badge (`StageCanvas.tsx`) stays hidden during passive hover and reveals only on active pivot/WASD tilt.
      - **Subtle Scroll-Wheel Telephoto Dolly (`0.76×..1.34×`)**: Non-passive wheel listener on `.stage-root` smoothly dollys in/out with exponential damping (`1 - exp(-11 * dt)`), inverse-projects pointer & shockwave coords (`0.5 + (nx - 0.5) / zoomScale`) for 1:1 cursor accuracy at any zoom, isolates scroll events inside UI panels & the Brush Pad, displays a clickable top-left `ZOOM 1.XX×` pill when away from `1.00×`, and smoothly resets to `1.00×` via `0`, clicking the zoom pill, or `Reset` (`Calm (R)` leaves zoom untouched).
 - **Zero-Scroll Dual-Rail Instrument Console & Floating Controls**:
-  - **Left Subject Rail (`src/components/SubjectRail.tsx`, `--left-dock-w: 224px`)**: `01 SUBJECT` header with active specimen code pill, category filter bar (`ALL`, `PAINT`, `ENGR`, `ICON`, `SYMB`, plus `USR` on upload), a full-width dashed **`UPLOAD IMAGE`** bar (`Upload` icon + instant hover/dragover inversion), and a **zero-scroll 2-col × 8-row thumbnail gallery** displaying all **16/16 curated sacred specimens** simultaneously at `1440×900` (`856/856px`, `0px` scroll even after custom uploads).
-  - **Fixed Custom Artwork Upload Flow (`src/App.tsx`, `SubjectRail.tsx`, `TopBar.tsx`)**: Fixed React 18 batching in `handleUserFile` via synchronous `customUploadSeqRef` preset creation so custom uploads immediately activate on GPU (`USR-01`, `USR-02`, ...), update the placard, reveal in `ALL` if another category filter was active, and clear `fileInputRef.current.value = ''` before & after file selection so re-uploading the exact same file always succeeds (`loadUserImageFile`, EXIF-oriented `createImageBitmap`, capped at `2048px`, zero CORS taint). Works via Left Rail **`UPLOAD IMAGE`**, TopBar **`UPLOAD`**, or stage/rail drag-and-drop.
+  - **Left Subject Rail (`src/components/SubjectRail.tsx`, `--left-dock-w: 224px`)**: Zero-scroll **2×6 (`12`-card) Paged & Searchable Archival Contact Sheet** indexing all **160 curated sacred artworks & sculpted liturgical emblems** (`14` sheets total, `CIA-001`..`CIA-160`, `856/856px` with exact `0px` vertical overflow at `1440×900`):
+    - `01 SUBJECT` header (`27px`, pixel-aligned with Right Console `.rc-header`) displaying live specimen index (`9/160`) + active specimen code pill (`CIA-009`).
+    - Category tabs (`24px`): `ALL (160)`, `PAINT (52)`, `ENGR (36)`, `ICON (38)`, `SYMB (34)`, plus `USR` on upload, each with count tooltips & ARIA labels.
+    - Compact instant search (`31px` wrap, `<input type="search">` with NFD diacritic folding so `"durer"`, `"velazquez"`, `"zurbaran"`, `"pieta"` match seamlessly, `×` clear button, `Escape` clear/blur, and full `isEditableTarget` isolation so typing never triggers `WASD`, `X`, `T`, `R`, `H`, or `[`/`]`).
+    - Full-width dashed **`UPLOAD IMAGE`** bar (`29px` wrap) + drag-and-drop zone; custom uploads prepend to index `0` (Page 1, slot 1) immediately.
+    - `2×6` contact sheet (`715px` at `1440×900` -> `~114px × 104.5px` cards with `loading="lazy"` + `decoding="async"`, zero eager procedural thumbnail generation, throttled `140ms` mouse-wheel sheet flipping isolated from stage zoom, auto-page-sync on `[`/`]`/`Shift+X`, and crisp empty-search `NO MATCHING WORKS` + `CLEAR FILTER` state).
+    - Bottom Marathon pager bar (`30px`): wrap-around `‹` Prev, `01 / 14 · 160` readout, filtered `RND` randomizer button, and wrap-around `›` Next. Mobile drawer (`<= 1024px`) keeps header/search/pager pinned while scrolling the 12-card sheet cleanly in 4/3/2 columns.
+  - **Fixed Custom Artwork Upload Flow (`src/App.tsx`, `SubjectRail.tsx`, `TopBar.tsx`)**: React 18 batching-safe `handleUserFile` prepends custom uploads (`USR-01`, `USR-02`, ...) directly to index `0` of `allPresets` (Page 1, slot 1), activates on GPU immediately, updates the placard, clears search / switches out of incompatible category tabs, and resets `fileInputRef.current.value = ''` before & after file selection so re-uploading the exact same file always succeeds (`loadUserImageFile`, EXIF-oriented `createImageBitmap`, capped at `2048px`, zero CORS taint). Works via Left Rail **`UPLOAD IMAGE`**, TopBar **`UPLOAD`**, or stage/rail drag-and-drop.
   - **Right Instrument Console (`src/components/InspectorDock.tsx`, `--right-dock-w: 356px`)**: Three independently collapsible sections maintaining **`0px` vertical scroll at `1440×900`** even with `Cross` expanded (`752px <= 856px`, `104px` breathing room):
     - **`02 DITHER`**: 5-col Dither Matrix, **`4 × 2` 8-Atlas Glyph grid** (`MICRO`, `SERIF`, `CODE`, `LATIN` / `DENSE`, `TECH`, `SWISS`, `SACRED`), 3 balanced sliders (`Cell Size`, `Tone`, `Detail`), and `Pixel Crisp` / `Invert` switches.
     - **`03 RIPPLES`**: **`4 × 4` 16-mode grid** (with `NAVIER` at `W-08`, `FLIP` at `W-12`, and `SHOCK` active by default) + live 1-line description, 4-col Brush Shapes + conditional `Cross Form` (`72% CHR`) & `Thickness` (`10%`) row, and spacious `2 × 3` macro control grid (`Size 14%`, `Hardness 30%`, `Intensity 20%`, `Turbulence 30%`, `Optics 38%`, `Ambient` off).
@@ -113,27 +119,37 @@ Stack: **React 18 + TypeScript 5.9 + Vite 7 + custom CSS tokens** (`src/index.cs
 
 ---
 
-## 3. Curated Sacred Specimens (16 Presets & Attribution)
-Defined in `src/assets/presets.ts`; raster assets live in `public/assets/presets/` and `public/assets/thumbs/`; procedural 1024px high-DPI sacred vectors render via `src/assets/symbolRenderer.ts`.
+## 3. Curated Sacred Specimens (160 Presets & Attribution · `CIA-001` – `CIA-160`)
+Defined in `src/assets/presets.ts`; 126 raster assets (`252` JPEGs) live in `public/assets/presets/` and `public/assets/thumbs/`; 34 procedural 1024px sculpted chiaroscuro sacred vectors render lazily on demand via `src/assets/symbolRenderer.ts` (zero eager thumbnail rendering at module load).
+
+- **Category Breakdown (`160` total — exact `10×` expansion):**
+  - **`PAINT` (`52`):** 6 founding Baroque/Mannerist canvases (`CIA-001`..`CIA-006`) + 46 interleaved CC0 paintings (`p-001`..`p-046` from National Gallery of Art Washington `24`, Cleveland Museum of Art `16`, The Met `6`).
+  - **`ENGR` (`36`):** 2 founding prints (`CIA-007`..`CIA-008`) + 34 interleaved CC0 Cleveland Museum of Art master prints (`e-001`..`e-034`: Dürer, Rembrandt, Schongauer, Blake, Mantegna, Lucas van Leyden, Cranach, Goltzius, Duvet, Callot, Baldung Grien, Holbein, Saenredam, Castiglione, Redon).
+  - **`ICON` (`38`):** 2 founding works (`CIA-009`..`CIA-010`) + 36 interleaved CC0 Cleveland Museum of Art icons, mosaics, illuminated manuscripts, stained/gilded glass, enamels/ivories, and Gothic/Romanesque/Renaissance sculptures (`i-001`..`i-036`).
+  - **`SYMB` (`34`):** 6 founding procedural emblems (`CIA-011`..`CIA-016`) + 28 interleaved CC0 procedural 1024px sculpted liturgical emblems (`alpha-omega`..`luther-rose`).
+
+### Founding Canon (`CIA-001` – `CIA-016`)
 
 | Code | Title | Artist / Source | Year | Category | Attribution & License |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CIA-01` | **Christ Crucified** | Diego Velázquez | c. 1632 | Painting | Museo del Prado, Madrid · Public Domain (PD-Art) |
-| `CIA-02` | **The Calling of Saint Matthew** | Caravaggio | 1599–1600 | Painting | San Luigi dei Francesi, Rome · CC0 / Public Domain |
-| `CIA-03` | **The Incredulity of Saint Thomas** | Caravaggio | c. 1601–1602 | Painting | Bildergalerie Sanssouci, Potsdam · Public Domain (PD-Art) |
-| `CIA-04` | **The Storm on the Sea of Galilee** | Rembrandt van Rijn | 1633 | Painting | Isabella Stewart Gardner Museum · Public Domain (PD-Art) |
-| `CIA-05` | **The Return of the Prodigal Son** | Rembrandt van Rijn | c. 1668–1669 | Painting | State Hermitage Museum · Public Domain (PD-Art) |
-| `CIA-06` | **Christ Carrying the Cross** | El Greco | c. 1577–1587 | Painting | The Metropolitan Museum of Art (Acc. 1975.1.145) · CC0 |
-| `CIA-07` | **The Creation of Light** *(Gen 1:3)* | Gustave Doré | 1866 | Engraving | La Grande Bible de Tours · Public Domain (PD-old-100) |
-| `CIA-08` | **The Three Crosses** *(State IV)* | Rembrandt van Rijn | c. 1660 | Engraving | The Metropolitan Museum of Art (ID 359757) · CC0 |
-| `CIA-09` | **Christ Pantocrator** *(Mt. Sinai · Hero Default)* | Byzantine Master | 6th Century | Icon | St. Catherine's Monastery, Mount Sinai · Public Domain (PD-old-100) |
-| `CIA-10` | **Pietà** *(Carrara Marble)* | Michelangelo Buonarroti | 1498–1499 | Sculpture | St. Peter's Basilica · Sculpture PD · Photo: Stanislav Traykov (CC BY 2.5) |
-| `CIA-11` | **Chi-Rho Labarum** | Procedural Sacred Vector | 4th Century Motif | Symbol | Procedural Vector Canvas · 1024px (CC0) |
-| `CIA-12` | **Jerusalem Cross** | Procedural Sacred Vector | 11th Century Motif | Symbol | Procedural Vector Canvas · 1024px (CC0) |
-| `CIA-13` | **Sacred Heart** | Procedural Sacred Vector | Devotional Emblem | Symbol | Procedural Vector Canvas · 1024px (CC0) |
-| `CIA-14` | **Cathedral Rose Window** | Procedural Sacred Vector | 13th Century Motif | Symbol | Procedural Vector Canvas · 1024px (CC0) |
-| `CIA-15` | **Ichthys** | Procedural Sacred Vector | 2nd Century Motif | Symbol | Procedural Vector Canvas · 1024px (CC0) |
-| `CIA-16` | **Orthodox Three-Bar Cross** | Procedural Sacred Vector | Byzantine Motif | Symbol | Procedural Vector Canvas · 1024px (CC0) |
+| `CIA-001` | **Christ Crucified** | Diego Velázquez | c. 1632 | Painting | Museo del Prado, Madrid · Public Domain (PD-Art) |
+| `CIA-002` | **The Calling of Saint Matthew** | Caravaggio | 1599–1600 | Painting | San Luigi dei Francesi, Rome · CC0 / Public Domain |
+| `CIA-003` | **The Incredulity of Saint Thomas** | Caravaggio | c. 1601–1602 | Painting | Bildergalerie Sanssouci, Potsdam · Public Domain (PD-Art) |
+| `CIA-004` | **The Storm on the Sea of Galilee** | Rembrandt van Rijn | 1633 | Painting | Isabella Stewart Gardner Museum · Public Domain (PD-Art) |
+| `CIA-005` | **The Return of the Prodigal Son** | Rembrandt van Rijn | c. 1668–1669 | Painting | State Hermitage Museum · Public Domain (PD-Art) |
+| `CIA-006` | **Christ Carrying the Cross** | El Greco | c. 1577–1587 | Painting | The Metropolitan Museum of Art (Acc. 1975.1.145) · CC0 |
+| `CIA-007` | **The Creation of Light** *(Gen 1:3)* | Gustave Doré | 1866 | Engraving | La Grande Bible de Tours · Public Domain (PD-old-100) |
+| `CIA-008` | **The Three Crosses** *(State IV)* | Rembrandt van Rijn | c. 1660 | Engraving | The Metropolitan Museum of Art (ID 359757) · CC0 |
+| `CIA-009` | **Christ Pantocrator** *(Mt. Sinai · Hero Default)* | Byzantine Master | 6th Century | Icon | St. Catherine's Monastery, Mount Sinai · Public Domain (PD-old-100) |
+| `CIA-010` | **Pietà** *(Carrara Marble)* | Michelangelo Buonarroti | 1498–1499 | Sculpture | St. Peter's Basilica · Sculpture PD · Photo: Stanislav Traykov (CC BY 2.5) |
+| `CIA-011` | **Chi-Rho Labarum** | Procedural Sacred Vector | 4th Century Motif | Symbol | Procedural Vector Canvas · 1024px (CC0) |
+| `CIA-012` | **Jerusalem Cross** | Procedural Sacred Vector | 11th Century Motif | Symbol | Procedural Vector Canvas · 1024px (CC0) |
+| `CIA-013` | **Sacred Heart** | Procedural Sacred Vector | Devotional Emblem | Symbol | Procedural Vector Canvas · 1024px (CC0) |
+| `CIA-014` | **Cathedral Rose Window** | Procedural Sacred Vector | 13th Century Motif | Symbol | Procedural Vector Canvas · 1024px (CC0) |
+| `CIA-015` | **Ichthys** | Procedural Sacred Vector | 2nd Century Motif | Symbol | Procedural Vector Canvas · 1024px (CC0) |
+| `CIA-016` | **Orthodox Three-Bar Cross** | Procedural Sacred Vector | Byzantine Motif | Symbol | Procedural Vector Canvas · 1024px (CC0) |
+
+*(Full 160-work metadata & per-work museum accession attributions live in `src/assets/presets.ts`, `CIA-001`..`CIA-160`.)*
 
 ---
 
@@ -175,8 +191,8 @@ Defined in `src/assets/presets.ts`; raster assets live in `public/assets/presets
 ---
 
 ## 6. Key Files & Metadata
-- `index.html`: Pre-paint obsidian surface (`#090A0C`), Dark Reader lock (`<meta name="darkreader-lock" />`), Open Graph + Twitter Card metadata (`https://christ-is-ascii.pages.dev/og-card.png`, `2400×1260`), inline SVG cross favicon, and `SoftwareApplication` JSON-LD highlighting **Navier-Stokes & FLIP fluid dynamics, 8 ASCII character atlases, and always-on telephoto 3D depth relief** for `wallstreetcoder.pages.dev` Hub discovery.
-- `public/og-card.png`: `2400×1260` Marathon Graphic Realism Open Graph card showcasing a fresh live `6PX MICRO-ASCII` / `72% CHROMA` / `BAYER 8×8` WebGPU WGSL render of default hero `CIA-09` *Christ Pantocrator* (6th Century, St. Catherine's Monastery, Mount Sinai) with `NAVIER-STOKES · FLIP · 3D DEPTH` header and `16 SACRED` · `8 ASCII` · `NS + FLIP` · `4K + MP4` telemetry.
+- `index.html`: Pre-paint obsidian surface (`#090A0C`), Dark Reader lock (`<meta name="darkreader-lock" />`), Open Graph + Twitter Card metadata (`https://christ-is-ascii.pages.dev/og-card.png`, `2400×1260`), inline SVG cross favicon, and `@graph` JSON-LD (`WebApplication`/`SoftwareApplication`, `WebSite`, `FAQPage`) highlighting **160 curated sacred artworks & sculpted liturgical emblems, Navier-Stokes & FLIP fluid dynamics, 8 ASCII character atlases, and always-on telephoto 3D depth relief** for `wallstreetcoder.pages.dev` Hub discovery.
+- `public/og-card.png`: `2400×1260` Marathon Graphic Realism Open Graph card showcasing a fresh live `6PX MICRO-ASCII` / `72% CHROMA` / `BAYER 8×8` WebGPU WGSL render of default hero `CIA-009` *Christ Pantocrator* (6th Century, St. Catherine's Monastery, Mount Sinai) with `NAVIER-STOKES · FLIP · 3D DEPTH` header.
 - `src/engine/shaders/fluid.wgsl` & `src/engine/WebGlFluidSolver.ts`: 7-stage `128×96` 2D incompressible Navier-Stokes + Bridson Hybrid PIC/FLIP fluid simulation across WebGPU WGSL compute and WebGL2 GLSL ES 300 FBOs.
 - `src/engine/depthEstimator.ts`: Automatic `< 2ms` `128×128` 5-cue monocular sculptural bas-relief depth estimator feeding the always-on telephoto 3D perspective renderer on both WebGPU and WebGL2.
 - `public/_headers`: Security headers (`nosniff`, `SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `COOP`) + immutable cache rules for `/assets/*` and revalidation for `/` and `/index.html`.

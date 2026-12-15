@@ -27,7 +27,7 @@
 
 **CHRIST IS ASCii** is a zero-login, 100% client-side GPU typography and fluid-physics studio built with **TypeScript, React 18, Vite, WebGPU (WGSL compute + render pipelines)**, and a **1:1 WebGL2 fallback**.
 
-Every artwork—whether one of the **16 built-in sacred masterworks & liturgical vectors** or any **PNG, JPG, WebP, AVIF, GIF, BMP, or SVG** you drop onto the canvas—is analyzed on the GPU with adaptive auto-levels, 3×3 Sobel directional contours, spatially-locked dithering, and a sub-2 ms monocular bas-relief depth pass, then driven at **60–120 FPS** across up to **80,000 live glyph cells**.
+Every artwork—whether one of the **160 curated sacred artworks & sculpted liturgical emblems** (`52` Old Master paintings, `36` engravings & woodcuts, `38` icons, mosaics, illuminated manuscripts, stained glass & sculptures, and `34` procedural sacred symbols) or any **PNG, JPG, WebP, AVIF, GIF, BMP, or SVG** you drop onto the canvas—is analyzed on the GPU with adaptive auto-levels, 3×3 Sobel directional contours, spatially-locked dithering, and a sub-2 ms monocular bas-relief depth pass, then driven at **60–120 FPS** across up to **80,000 live glyph cells**.
 
 ---
 
@@ -44,7 +44,7 @@ Every artwork—whether one of the **16 built-in sacred masterworks & liturgical
 | **Telephoto 3D Depth Relief** | Always-on `<2 ms` 128×128 monocular 5-cue sculptural bas-relief depth estimator driving magnetic 3D perspective tilt (`W`/`A`/`S`/`D` & pointer drag) + smooth telephoto dolly zoom (`0.76×–1.34×`) with spring-back to flat rest. |
 | **4 Parametric SDF Brushes (`S-01`–`S-04`)** | `Circle`, `Cross` (tunable **Greek `+` to Latin Cross** proportion & arm thickness), `Diamond`, and `Wave Bar`, with continuous center-to-edge Hardness control. |
 | **12 Marathon Colorways** | 6 curated families (`Tau Ceti // Lime`, `Traxus // Vermilion`, `Sekiguchi // Cobalt`, `UESC // Cyan`, `Sanctum // Violet`, `Icon // Aureate`) in both **Dark Obsidian Chiaroscuro** and **Light Archival Paper Lithograph** themes. |
-| **16 Specimens + Local Upload** | 10 museum chiaroscuro paintings, engravings, icons & sculpture + 6 procedural 1024px sacred vectors, plus instant **drag-and-drop upload** processed 100% locally on your GPU (images never leave your device). |
+| **160 Specimens + Local Upload** | Zero-scroll `2×6` paged & instant-searchable archival contact sheet (`CIA-001`–`CIA-160`) spanning **52 Old Master paintings**, **36 engravings & woodcuts**, **38 icons, mosaics, manuscripts, stained glass & sculptures**, and **34 procedural 1024px sacred symbols**, plus instant **drag-and-drop upload** prepended to Page 1 and processed 100% locally on your GPU (images never leave your device). |
 | **4K PNG & 20 Mbps Video Export** | Dedicated offscreen GPU readback PNG stills (`1× HD 1440px`, `2× Retina 2400px`, `4K Master 3840px`), live **20 Mbps 60 FPS H.264 MP4 / VP9 WebM** recording, and one-click **5s Kinetic Loop** capture in `Native`, `1:1`, `4:5`, `16:9`, or `9:16` with Clean or Stamped Vector HUD framing. |
 
 ---
@@ -68,7 +68,8 @@ Every artwork—whether one of the **16 built-in sacred masterworks & liturgical
 | **`H`** | Toggles **Zen Mode** (full-bleed UI-free canvas) |
 | **`Space`** | Fires centered ripple / shockwave pulse |
 | **`R`** | Calms / reforms the fluid & kinetic glyph matrix |
-| **`[` / `]`** | Cycles to previous / next specimen artwork |
+| **`[` / `]`** | Cycles to previous / next specimen artwork (auto-syncs contact sheet page) |
+| **Contact Sheet Search & Wheel** | Instant accent-insensitive search across all 160 works, category tabs (`ALL`/`PAINT`/`ENGR`/`ICON`/`SYMB`), mouse-wheel sheet flipping, and filtered `RND` button |
 | **`Esc`** | Closes context menu / Capture Studio / exits Zen Mode |
 | **Drag & Drop Image** | Drops any local `PNG`, `JPG`, `WebP`, `AVIF`, `GIF`, `BMP`, or `SVG` onto the canvas for immediate GPU transcoding |
 
@@ -79,8 +80,8 @@ Every artwork—whether one of the **16 built-in sacred masterworks & liturgical
 ```text
 src/
 ├── assets/
-│   ├── presets.ts               # 16 curated specimens (CIA-01..CIA-16) & local EXIF-safe image decoder
-│   └── symbolRenderer.ts        # Procedural 1024px high-DPI sacred vector generator (CIA-11..CIA-16)
+│   ├── presets.ts               # 160 curated specimens (CIA-001..CIA-160) & local EXIF-safe image decoder
+│   └── symbolRenderer.ts        # 34 procedural 1024px sculpted chiaroscuro sacred vectors (lazy on-demand)
 ├── config/
 │   ├── defaults.ts              # 16 force modes, 8 glyph sets, 5 dither modes, 4 brushes, macro curves
 │   └── palettes.ts              # 6 colorway families × Dark/Light variants (12 total themes)
@@ -151,28 +152,39 @@ npx wrangler pages deploy dist --project-name=christ-is-ascii --branch=main
 
 ---
 
-## Curated Artwork Attributions & Licenses
+## Curated Artwork Attributions & Licenses (160 Specimens · `CIA-001` – `CIA-160`)
 
-All source code in this repository is licensed under the **MIT License**. The 16 curated artwork specimens included in the studio use verified Public Domain, CC0 museum Open Access, procedural CC0 vectors, or properly attributed Creative Commons media:
+All source code in this repository is licensed under the **MIT License**. All **160 curated artwork specimens** (`52` Old Master paintings, `36` engravings & woodcuts, `38` icons, mosaics, illuminated manuscripts, stained glass & sculptures, and `34` procedural sacred symbols) use verified Public Domain, CC0 museum Open Access, procedural CC0 vectors, or properly attributed Creative Commons media:
+
+### Founding Canon (`CIA-001` – `CIA-016`)
 
 | Code | Artwork | Artist / Origin | Date | Museum / Source & License |
 | :--- | :--- | :--- | :--- | :--- |
-| `CIA-01` | *Christ Crucified* (*Cristo crucificado*) | Diego Velázquez | c. 1632 | Museo del Prado, Madrid · **Public Domain (PD-Art)** |
-| `CIA-02` | *The Calling of Saint Matthew* | Caravaggio | 1599–1600 | San Luigi dei Francesi, Rome · **CC0 / Public Domain** |
-| `CIA-03` | *The Incredulity of Saint Thomas* | Caravaggio | c. 1601–1602 | Bildergalerie Sanssouci, Potsdam · **Public Domain (PD-Art)** |
-| `CIA-04` | *The Storm on the Sea of Galilee* | Rembrandt van Rijn | 1633 | Isabella Stewart Gardner Museum · **Public Domain (PD-Art)** |
-| `CIA-05` | *The Return of the Prodigal Son* | Rembrandt van Rijn | c. 1668–1669 | State Hermitage Museum · **Public Domain (PD-Art)** |
-| `CIA-06` | *Christ Carrying the Cross* | El Greco | c. 1577–1587 | The Metropolitan Museum of Art (Acc. 1975.1.145) · **CC0 (Met Open Access)** |
-| `CIA-07` | *The Creation of Light* (Genesis 1:3) | Gustave Doré | 1866 | *La Grande Bible de Tours* · **Public Domain (PD-old-100)** |
-| `CIA-08` | *The Three Crosses* (State IV Drypoint) | Rembrandt van Rijn | c. 1660 | The Metropolitan Museum of Art (ID 359757) · **CC0 (Met Open Access)** |
-| `CIA-09` | *Christ Pantocrator* (Mount Sinai) | Byzantine Master | 6th Century | St. Catherine's Monastery, Mount Sinai · **Public Domain (PD-old-100)** |
-| `CIA-10` | *Pietà* (Carrara Marble) | Michelangelo Buonarroti | 1498–1499 | St. Peter's Basilica · Sculpture Public Domain · **Photo: [Stanislav Traykov](https://commons.wikimedia.org/wiki/User:Stanislav_Traykov) ([CC BY 2.5](https://creativecommons.org/licenses/by/2.5/))** |
-| `CIA-11` | *Chi-Rho Labarum* (`☧` · Alpha & Omega) | Procedural Sacred Vector | 4th C. Motif | Procedural 1024px Vector Canvas · **CC0** |
-| `CIA-12` | *Jerusalem Cross* | Procedural Sacred Vector | 11th C. Motif | Procedural 1024px Vector Canvas · **CC0** |
-| `CIA-13` | *Sacred Heart* | Procedural Sacred Vector | Devotional Emblem | Procedural 1024px Vector Canvas · **CC0** |
-| `CIA-14` | *Cathedral Rose Window* (12-Fold Tracery) | Procedural Sacred Vector | 13th C. Motif | Procedural 1024px Vector Canvas · **CC0** |
-| `CIA-15` | *Ichthys* (`ΙΧΘΥΣ` · Vesica Arc) | Procedural Sacred Vector | 2nd C. Motif | Procedural 1024px Vector Canvas · **CC0** |
-| `CIA-16` | *Orthodox Three-Bar Cross* | Procedural Sacred Vector | Byzantine Motif | Procedural 1024px Vector Canvas · **CC0** |
+| `CIA-001` | *Christ Crucified* (*Cristo crucificado*) | Diego Velázquez | c. 1632 | Museo del Prado, Madrid · **Public Domain (PD-Art)** |
+| `CIA-002` | *The Calling of Saint Matthew* | Caravaggio | 1599–1600 | San Luigi dei Francesi, Rome · **CC0 / Public Domain** |
+| `CIA-003` | *The Incredulity of Saint Thomas* | Caravaggio | c. 1601–1602 | Bildergalerie Sanssouci, Potsdam · **Public Domain (PD-Art)** |
+| `CIA-004` | *The Storm on the Sea of Galilee* | Rembrandt van Rijn | 1633 | Isabella Stewart Gardner Museum · **Public Domain (PD-Art)** |
+| `CIA-005` | *The Return of the Prodigal Son* | Rembrandt van Rijn | c. 1668–1669 | State Hermitage Museum · **Public Domain (PD-Art)** |
+| `CIA-006` | *Christ Carrying the Cross* | El Greco | c. 1577–1587 | The Metropolitan Museum of Art (Acc. 1975.1.145) · **CC0 (Met Open Access)** |
+| `CIA-007` | *The Creation of Light* (Genesis 1:3) | Gustave Doré | 1866 | *La Grande Bible de Tours* · **Public Domain (PD-old-100)** |
+| `CIA-008` | *The Three Crosses* (State IV Drypoint) | Rembrandt van Rijn | c. 1660 | The Metropolitan Museum of Art (ID 359757) · **CC0 (Met Open Access)** |
+| `CIA-009` | *Christ Pantocrator* (Mount Sinai · Default) | Byzantine Master | 6th Century | St. Catherine's Monastery, Mount Sinai · **Public Domain (PD-old-100)** |
+| `CIA-010` | *Pietà* (Carrara Marble) | Michelangelo Buonarroti | 1498–1499 | St. Peter's Basilica · Sculpture Public Domain · **Photo: [Stanislav Traykov](https://commons.wikimedia.org/wiki/User:Stanislav_Traykov) ([CC BY 2.5](https://creativecommons.org/licenses/by/2.5/))** |
+| `CIA-011` | *Chi-Rho Labarum* (`☧` · Alpha & Omega) | Procedural Sacred Vector | 4th C. Motif | Procedural 1024px Vector Canvas · **CC0** |
+| `CIA-012` | *Jerusalem Cross* | Procedural Sacred Vector | 11th C. Motif | Procedural 1024px Vector Canvas · **CC0** |
+| `CIA-013` | *Sacred Heart* | Procedural Sacred Vector | Devotional Emblem | Procedural 1024px Vector Canvas · **CC0** |
+| `CIA-014` | *Cathedral Rose Window* (12-Fold Tracery) | Procedural Sacred Vector | 13th C. Motif | Procedural 1024px Vector Canvas · **CC0** |
+| `CIA-015` | *Ichthys* (`ΙΧΘΥΣ` · Vesica Arc) | Procedural Sacred Vector | 2nd C. Motif | Procedural 1024px Vector Canvas · **CC0** |
+| `CIA-016` | *Orthodox Three-Bar Cross* | Procedural Sacred Vector | Byzantine Motif | Procedural 1024px Vector Canvas · **CC0** |
+
+### Expanded Archival Collection (`CIA-017` – `CIA-160` · 144 Interleaved CC0 Works)
+
+- **46 Old Master Paintings (`CC0 Open Access`):** National Gallery of Art, Washington (`24`), Cleveland Museum of Art (`16`), and The Metropolitan Museum of Art (`6`) — Caravaggio, Rubens, El Greco, Zurbarán, Georges de La Tour, Ribera, Tintoretto, Veronese, Memling, Lotto, Botticelli, Bosch, Tiepolo, Guercino, Gentileschi, Correggio, Andrea del Sarto, Poussin, Murillo, Perugino, Raphael, Morales, Moretto, Piazzetta, Strozzi, and more.
+- **34 Engravings & Woodcuts (`CC0 Open Access`):** Cleveland Museum of Art (`34`) — Albrecht Dürer (`7`), Rembrandt (`6`), Martin Schongauer (`3`), William Blake (`3`), Andrea Mantegna (`2`), Lucas van Leyden (`2`), Lucas Cranach the Elder (`2`), Hendrick Goltzius (`2`), Jean Duvet, Jacques Callot, Hans Baldung Grien, Hans Holbein the Younger, Jan Saenredam, Giovanni Benedetto Castiglione, and Odilon Redon.
+- **36 Icons, Mosaics, Manuscripts, Stained Glass & Sculptures (`CC0 Open Access`):** Cleveland Museum of Art (`36`) — Byzantine, Russian & Ethiopian Orthodox icons (`8`), early Byzantine mosaics (`2`), illuminated Books of Hours, missals & psalters (`9`), Gothic & Renaissance stained/gilded glass (`5`), Limoges/Carolingian/Ottonian enamels, crosses & carved ivories (`6`), and Gothic, Romanesque & Renaissance sculptures including Donatello (`6`).
+- **28 Sculpted Procedural Liturgical Emblems (`CC0 Procedural Geometry`):** Rendered lazily on demand at 1024px (`src/assets/symbolRenderer.ts`) — Alpha & Omega, IHS Christogram, Titulus Crucis (INRI), Celtic High Cross, Maltese Cross, Cross Pattée, Cross Fleury, Tau Cross, Anchor Cross, Patriarchal Cross, Papal Cross, Canterbury Cross, St. Brigid's Cross, St. Andrew's Saltire, Triquetra, Scutum Fidei, Crown of Thorns, Chalice & Radiant Host, Descending Dove, Keys of Saint Peter, Agnus Dei Banner, Burning Bush, Seven-Branched Lampstand, Star of Bethlehem, Chartres Labyrinth, Sacred Mandorla, Gothic Triforium Arch, and Luther Rose.
+
+Every individual work's exact artist, title, date, museum, accession number, and license is preserved in [`src/assets/presets.ts`](./src/assets/presets.ts) and displayed live on the in-app Specimen Placard and stamped Capture Studio exports.
 
 ---
 

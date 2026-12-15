@@ -16,7 +16,7 @@
 - **8 ASCII Character & Vector Glyph Atlases:** Micro ASCII, Serif Roman, Code Mono, Latin Caps, Dense ASCII (5 pure typographic character ramps) plus Marathon Tech, Swiss Block, and Sacred Micro (3 procedural vector glyph sets), each with 3×3 Sobel directional contour strokes.
 - **5 Spatial Dither Matrices:** Bayer 8×8, Bayer 4×4, Blue Noise (Interleaved Gradient Noise), Halftone 45° rosette screen, and hard-step Quantized poster contours.
 - **Always-On Telephoto 3D Depth Relief:** Fast (<2 ms) monocular 5-cue sculptural bas-relief depth estimator powers live magnetic 3D perspective tilt (`W`/`A`/`S`/`D` or pointer drag) and smooth telephoto dolly zoom (`0.76×–1.34×`) with automatic spring-back to flat rest.
-- **16 Curated Sacred Artworks + Local Custom Upload:** 10 museum masterworks (Sinai Christ Pantocrator, Velázquez, Caravaggio, Rembrandt, El Greco, Doré, Michelangelo) + 6 procedural 1024px sacred vectors (Chi-Rho, Jerusalem Cross, Sacred Heart, Cathedral Rose Window, Ichthys, Orthodox Three-Bar Cross), plus instant drag-and-drop upload of any PNG, JPG, WebP, AVIF, GIF, BMP, or SVG processed 100% locally on your GPU.
+- **160 Curated Sacred Artworks & Sculpted Liturgical Emblems + Local Custom Upload:** Zero-scroll paged & instant-searchable archival contact sheet (`CIA-001`–`CIA-160`) spanning **52 Old Master paintings** (Velázquez, Caravaggio, Rembrandt, El Greco, Rubens, Zurbarán, Ribera, Tintoretto, Veronese, Raphael, Botticelli, Bosch, Poussin, Murillo), **36 engravings & woodcuts** (Dürer, Rembrandt, Doré, William Blake, Schongauer, Mantegna, Lucas van Leyden, Cranach, Goltzius, Holbein), **38 icons, mosaics, illuminated manuscripts, stained glass, enamels, ivories & sculptures** (Mount Sinai Christ Pantocrator, Michelangelo's Pietà, Donatello, Byzantine/Russian/Ethiopian icons), and **34 procedural 1024px sculpted liturgical symbols** (Chi-Rho, Jerusalem Cross, Sacred Heart, Rose Window, Ichthys, Orthodox Three-Bar Cross, Alpha & Omega, IHS, Celtic High Cross, Triquetra, Chartres Labyrinth, Luther Rose, and 22 more)—plus instant drag-and-drop upload of any PNG, JPG, WebP, AVIF, GIF, BMP, or SVG processed 100% locally on your GPU.
 - **12 Marathon Graphic Realism Colorways:** 6 curated palettes (Tau Ceti Lime, Traxus Vermilion, Sekiguchi Cobalt, UESC Cyan, Sanctum Violet, Icon Aureate) in both Dark Obsidian Chiaroscuro and Light Archival Paper Lithograph themes.
 - **High-DPI Capture Studio:** Offscreen GPU snapshot export up to 4K Master (3840px long edge) lossless PNG, plus 20 Mbps 60 FPS live MP4/WebM recording and automated 5-second Kinetic Loops in Native, 1:1, 4:5, 16:9, or 9:16 aspect ratios with optional stamped vector HUD.
 
@@ -29,7 +29,7 @@
 - **Scroll Wheel / `0`:** Telephoto dolly zoom (`0.76×–1.34×`); press `0` or click the `ZOOM` pill to reset to `1.00×`.
 - **`X` / `Shift+X`:** Randomize style, palette, dither, glyph atlas, and force mode (`Shift+X` also shuffles subject).
 - **`T` / `H` / `Space` / `R`:** Toggle Dark/Light theme (`T`), Zen UI-free canvas (`H`), center ripple pulse (`Space`), calm/reform field (`R`).
-- **`P` / `V` / `[` `]`:** Save high-DPI PNG (`P`), toggle 20 Mbps video recording (`V`), cycle artworks (`[` and `]`).
+- **`P` / `V` / `[` `]` / Contact Sheet:** Save high-DPI PNG (`P`), toggle 20 Mbps video recording (`V`), cycle artworks (`[` and `]`), or search, filter (`ALL`/`PAINT`/`ENGR`/`ICON`/`SYMB`), wheel-page, and roll `RND` across all 160 specimens in the left contact sheet.
 
 ## Links & Extended Documentation
 

@@ -5,9 +5,32 @@
 - **Live Studio:** `https://christ-is-ascii.pages.dev/`
 - **GitHub Repository:** `https://github.com/ovco/christ-is-ascii`
 - **Creator Hub:** `https://wallstreetcoder.pages.dev/`
+- **Maintainer / Public Contact:** `ovco` / `wallstgroyper` · `wallstgroyper@icloud.com`
 - **LLM Documentation:** `https://christ-is-ascii.pages.dev/llms.txt` & `https://christ-is-ascii.pages.dev/llms-full.txt`
 - **IndexNow Verification Key:** `9d7574d621253154c153040be79d740b`
 - **IndexNow Key File:** `https://christ-is-ascii.pages.dev/9d7574d621253154c153040be79d740b.txt`
+
+---
+
+## Live Publication Ledger
+
+| Channel / Asset | Live URL / Target | Status |
+| :--- | :--- | :--- |
+| **Cloudflare Pages Production** | `https://christ-is-ascii.pages.dev/` | Live (`200 OK`, WebGPU WGSL + WebGL2 parity, `160` curated works ready for `v1.1.0` deploy) |
+| **Public GitHub Repository** | `https://github.com/ovco/christ-is-ascii` | Live (`200 OK`, MIT License, 12 topics) |
+| **GitHub Release `v1.0.0`** | `https://github.com/ovco/christ-is-ascii/releases/tag/v1.0.0` | Published (`v1.1.0` queued for 160-specimen archival expansion) |
+| **Creator Hub Cross-Link** | `https://wallstreetcoder.pages.dev/` | Live (`200 OK`, JSON-LD + `/api/projects` synced) |
+| **Wayback Machine Snapshot** | `https://web.archive.org/web/20261215032254/https://christ-is-ascii.pages.dev/` | Archived (`200 OK`) |
+| **Google Search Console** | `https://christ-is-ascii.pages.dev/sitemap.xml` | Verified (`google-site-verification` + HTML file) & sitemap submitted |
+| **Bing Webmaster Tools** | `https://christ-is-ascii.pages.dev/BingSiteAuth.xml` | Verified (`msvalidate.01` + XML file) & sitemap submitted |
+| **IndexNow Push** | `https://api.indexnow.org/indexnow` | Accepted (`HTTP 202`) |
+| **Awesome-List PR #1** | `https://github.com/mikbry/awesome-webgpu/pull/168` | Open (`mikbry/awesome-webgpu` · `## Demos`) |
+| **Awesome-List PR #2** | `https://github.com/moul/awesome-ascii-art/pull/13` | Open (`moul/awesome-ascii-art` · `### Online Editors`) |
+| **Awesome-List PR #3** | `https://github.com/raphamorim/awesome-canvas/pull/84` | Open (`raphamorim/awesome-canvas` · `Canvas > Examples`) |
+| **Awesome-List PR #4** | `https://github.com/wbierbower/awesome-physics/pull/40` | Open (`wbierbower/awesome-physics` · `Fluid Mechanics`) |
+| **Awesome-List PR #5** | `https://github.com/lento234/awesome-fluid-dynamics/pull/88` | Open (`lento234/awesome-fluid-dynamics` · `Graphics`) |
+| **Directories & Newsletters (7)** | `webgpu.com`, `SaaSHub`, + 5 curated Wave 2 OSS / creative-coding directories & dev newsletters | Submitted (`7` total; contact: `wallstgroyper@icloud.com` / `ovco`) |
+| **Reddit Live Posts (2)** | `r/webgpu` & `r/SideProject` | Live (posted by `wallstgroyper`; X/Twitter & Instagram strictly excluded) |
 
 ---
 
@@ -17,10 +40,10 @@ Visual tools live or die by their first 3 seconds of motion. Before posting, rec
 
 | Asset | Aspect | Framing | Recommended Recipe | Best Used On |
 | :--- | :--- | :--- | :--- | :--- |
-| **Hero Loop (5–10s MP4/WebM)** | `16:9` | Clean | `CIA-09` Christ Pantocrator → `Navier` or `FLIP Fluid`, `Micro ASCII`, `Tau Ceti Dark`, slow cursor wave + `W`/`D` 3D relief tilt | Product Hunt, Reddit (`r/webgpu`, `r/creativecoding`, `r/generative`), LinkedIn, Bluesky, Mastodon, Behance, Dev.to |
-| **Vertical Reel (30–45s MP4)** | `9:16` | Stamped HUD | Start `CIA-09` → `Shockwave` → press `T` (Light Lithograph) → switch `CIA-01` Velázquez → `Crumble` → drop custom photo | YouTube Shorts, TikTok |
-| **Gallery Plate Pack (4× 4K PNG)** | `4:5` | Stamped HUD & Clean | `CIA-01` Velázquez (`Traxus Dark`), `CIA-07` Doré (`Sekiguchi Light`), `CIA-10` Pietà (`Tau Ceti Dark`), `CIA-14` Rose Window (`Sanctum Dark`) | Pinterest, Behance, Are.na, Product Hunt gallery, itch.io screenshots |
-| **Crisp Square Loop (5s MP4)** | `1:1` | Clean | `CIA-11` Chi-Rho or `CIA-04` Storm on Galilee → `Caustic Drift` + `Sacred Micro` / `Bayer 8×8` | Dribbble (4:3/1:1), itch.io cover, Are.na |
+| **Hero Loop (5–10s MP4/WebM)** | `16:9` | Clean | `CIA-009` Christ Pantocrator → `Navier` or `FLIP Fluid`, `Micro ASCII`, `Tau Ceti Dark`, slow cursor wave + `W`/`D` 3D relief tilt | Product Hunt, Reddit (`r/webgpu`, `r/creativecoding`, `r/generative`), LinkedIn, Bluesky, Mastodon, Behance, Dev.to |
+| **Vertical Reel (30–45s MP4)** | `9:16` | Stamped HUD | Start `CIA-009` → `Shockwave` → press `T` (Light Lithograph) → switch `CIA-001` Velázquez → `Crumble` → drop custom photo | YouTube Shorts, TikTok |
+| **Gallery Plate Pack (4× 4K PNG)** | `4:5` | Stamped HUD & Clean | `CIA-001` Velázquez (`Traxus Dark`), `CIA-007` Doré (`Sekiguchi Light`), `CIA-010` Pietà (`Tau Ceti Dark`), `CIA-014` Rose Window (`Sanctum Dark`) | Pinterest, Behance, Are.na, Product Hunt gallery, itch.io screenshots |
+| **Crisp Square Loop (5s MP4)** | `1:1` | Clean | `CIA-011` Chi-Rho or `CIA-004` Storm on Galilee → `Caustic Drift` + `Sacred Micro` / `Bayer 8×8` | Dribbble (4:3/1:1), itch.io cover, Are.na |
 
 ---
 
@@ -47,7 +70,7 @@ https://christ-is-ascii.pages.dev/
 
 ### Maker First Comment (Post immediately after submission)
 ```text
-Hi HN — I built CHRIST IS ASCii, a browser-based WebGPU (WGSL) and WebGL2 micrographic ASCII and fluid-physics studio. It runs 100% client-side with zero sign-up, ships with 16 curated sacred chiaroscuro masterworks and procedural liturgical vectors, and lets you drag-and-drop any local image onto the canvas for GPU transcoding.
+Hi HN — I built CHRIST IS ASCii, a browser-based WebGPU (WGSL) and WebGL2 micrographic ASCII and fluid-physics studio. It runs 100% client-side with zero sign-up, ships with 160 curated sacred artworks & sculpted liturgical emblems (52 Old Master paintings, 36 engravings & woodcuts, 38 icons/mosaics/manuscripts/stained glass/sculptures, and 34 procedural symbols) in a searchable contact sheet, and lets you drag-and-drop any local image onto the canvas for GPU transcoding.
 
 Live studio: https://christ-is-ascii.pages.dev/
 Source (MIT): https://github.com/ovco/christ-is-ascii
@@ -223,7 +246,7 @@ Hey r/SideProject! I just shipped **CHRIST IS ASCii**, a free browser-based WebG
 **GitHub (MIT):** https://github.com/ovco/christ-is-ascii
 
 ### What it does
-- Transforms **16 curated sacred chiaroscuro masterworks & procedural liturgical vectors**—or **any image you drag and drop**—into up to 80,000 live ASCII glyphs at 60–120 FPS.
+- Transforms **160 curated sacred artworks & sculpted liturgical emblems** (`52` Old Master paintings, `36` engravings & woodcuts, `38` icons/mosaics/manuscripts/stained glass/sculptures, `34` procedural symbols)—or **any image you drag and drop**—into up to 80,000 live ASCII glyphs at 60–120 FPS.
 - Runs real **2D incompressible Navier-Stokes** and **Hybrid PIC/FLIP** fluid simulations plus **4-scale multiscale curl turbulence** across 16 interactive modes (Water Ripple, Navier, FLIP Fluid, Caustic Drift, Incense Plume, Ink Bloom, Shockwave, Crumble, etc.).
 - Includes **8 glyph atlases** (5 pure ASCII character ramps + 3 vector glyph sets), **5 dither matrices** (Bayer 8×8, Bayer 4×4, Blue Noise, Halftone 45°, Quantized), **12 dark/light colorways**, and always-on **3D bas-relief tilt** (`W`/`A`/`S`/`D`).
 - Exports **4K Master PNG stills (`P`)**, **20 Mbps MP4/WebM live video (`V`)**, and automated **5-second kinetic loops**—100% locally in your browser.
@@ -278,7 +301,7 @@ Reimagining classic sacred chiaroscuro paintings (Rembrandt, Caravaggio, Velázq
 ```markdown
 I've always loved how chiaroscuro masters like Caravaggio, Rembrandt, Velázquez, and Gustave Doré used extreme light and shadow to tell Scripture visually. As a graphics programmer, I wondered how those same light-and-shadow compositions would feel translated into modern computer typography—ASCII characters reacting like light on water or rising incense.
 
-So I built a free, open-source interactive web studio (**CHRIST IS ASCii**) with 16 curated public-domain sacred paintings, engravings, icons, and historic Christian emblems (Chi-Rho, Ichthys, Jerusalem Cross, Cathedral Rose Window, Sacred Heart, Orthodox Three-Bar Cross):
+So I built a free, open-source interactive web studio (**CHRIST IS ASCii**) with 160 curated public-domain & CC0 sacred paintings, engravings, icons, mosaics, stained glass, sculptures, and 34 historic Christian emblems (Chi-Rho, Ichthys, Jerusalem Cross, Cathedral Rose Window, Sacred Heart, Orthodox Three-Bar Cross, Alpha & Omega, IHS, Celtic High Cross, Triquetra, Chartres Labyrinth, Luther Rose, and more):
 
 https://christ-is-ascii.pages.dev/
 
@@ -286,7 +309,7 @@ There are no ads, accounts, or paywalls—it runs entirely in your browser and l
 ```
 
 ### 2J. `r/OrthodoxChristianity`
-- **Rules & Culture (CRITICAL):** Strictly focused on Eastern Orthodox life, theology, and dialogue; unsolicited promotional link drops are removed. **Best practice:** Message the moderators first to confirm suitability, or share a respectful still/short capture of the 6th-century St. Catherine's Monastery Mount Sinai *Christ Pantocrator* (`CIA-09`) or *Orthodox Three-Bar Cross* (`CIA-16`) as a creative craft share rather than a product promotion, making clear it is free, non-commercial, and respectful of traditional iconography (acknowledging that digital typographic studies are art/meditation, not canonical liturgical icons).
+- **Rules & Culture (CRITICAL):** Strictly focused on Eastern Orthodox life, theology, and dialogue; unsolicited promotional link drops are removed. **Best practice:** Message the moderators first to confirm suitability, or share a respectful still/short capture of the 6th-century St. Catherine's Monastery Mount Sinai *Christ Pantocrator* (`CIA-009`) or *Orthodox Three-Bar Cross* (`CIA-016`) as a creative craft share rather than a product promotion, making clear it is free, non-commercial, and respectful of traditional iconography (acknowledging that digital typographic studies are art/meditation, not canonical liturgical icons).
 - **Title (only if mod-approved or within appropriate community thread):**
 ```text
 A non-commercial digital typography study inspired by the 6th-century Mount Sinai Christ Pantocrator and classic sacred chiaroscuro art
@@ -333,7 +356,7 @@ I built **CHRIST IS ASCii** because I wanted a browser creative-coding instrumen
 - 🌊 **Real 2D Incompressible Navier-Stokes & Bridson Hybrid PIC/FLIP** fluid solver + **4-scale cascading multiscale noise** across 16 modes (`Water Ripple`, `Navier`, `FLIP Fluid`, `Caustic Drift`, `Incense Plume`, `Ink Bloom`, `Shockwave`, `Crumble`, etc.)
 - 🔤 **8 Procedural Glyph Atlases** (5 pure character sets + 3 vector sets) & **5 Spatial Dither Matrices** (`Bayer 8×8`, `Bayer 4×4`, `Blue Noise`, `Halftone 45°`, `Quantized`)
 - 🧊 **Always-On Telephoto 3D Depth Relief** (`<2 ms` monocular depth pass — hold `W`/`A`/`S`/`D` to tilt, scroll to dolly zoom)
-- 🖼️ **16 Curated Sacred Chiaroscuro Masterworks & Liturgical Vectors** + **instant drag-and-drop** for your own PNG/JPG/WebP/SVG images (zero server uploads)
+- 🖼️ **160 Curated Sacred Artworks & Sculpted Liturgical Emblems** (`52` Old Master paintings, `36` engravings & woodcuts, `38` icons/mosaics/manuscripts/stained glass/sculptures, `34` procedural symbols) + **instant drag-and-drop** for your own PNG/JPG/WebP/SVG images (zero server uploads)
 - 🎬 **4K Master PNG (`P`) & 20 Mbps MP4/WebM Capture (`V`)** + one-click **5s Kinetic Loops**
 
 **Try these hidden gestures:**
@@ -377,7 +400,7 @@ Real-time WebGPU ASCII art studio rendering the 6th-century Mount Sinai Christ P
 ```text
 Just shipped CHRIST IS ASCii: a free, open-source WebGPU & WebGL2 ASCII typography + fluid physics studio running at 60–120 FPS in the browser.
 
-16 curated chiaroscuro masterworks & sacred vectors—or drag & drop any local image.
+160 curated sacred artworks & liturgical emblems—or drag & drop any local image.
 
 Live: https://christ-is-ascii.pages.dev/
 
@@ -427,7 +450,7 @@ Here is what is running inside a single browser tab at 60–120 FPS:
 → Real-Time 2D Fluid Dynamics: A 7-stage 128×96 incompressible Navier-Stokes solver (semi-Lagrangian advection, vorticity confinement, 12× Jacobi pressure projection) coupled with Bridson Hybrid PIC/FLIP particle-grid momentum transfer and 4-scale cascading multiscale curl noise.
 → Typography & Dithering Engine: Adaptive per-image auto-levels, 3×3 Sobel directional contour strokes, 8 procedural 1536×64 glyph atlases (5 pure character sets + 3 vector glyph sets), and 5 spatial dither matrices (Bayer 8×8, Bayer 4×4, Blue Noise, 45° Halftone rosette, and Quantized).
 → Sub-2 ms 3D Bas-Relief Depth: A lightweight monocular 5-cue depth estimator powers magnetic WASD 3D telephoto perspective tilt and smooth scroll dolly zoom.
-→ Local Privacy & 4K Export: Explore 16 curated public-domain sacred masterworks & liturgical vectors—or drag and drop any local image straight onto your GPU—and export deterministic 4K Master PNG stills or 20 Mbps MP4/WebM video loops.
+→ Local Privacy & 4K Export: Explore 160 curated public-domain & CC0 sacred artworks and sculpted liturgical emblems (52 paintings, 36 engravings, 38 icons & sacred media, 34 procedural symbols)—or drag and drop any local image straight onto your GPU—and export deterministic 4K Master PNG stills or 20 Mbps MP4/WebM video loops.
 
 Built with TypeScript, React 18, Vite, WGSL, and WebGL2, deployed on Cloudflare Pages.
 
@@ -614,7 +637,7 @@ Open-source MIT repo: **https://github.com/ovco/christ-is-ascii**
 - **8 Procedural Glyph Atlases:** 5 pure character ramps (`Micro ASCII`, `Serif Roman`, `Code Mono`, `Latin Caps`, `Dense ASCII`) + 3 vector glyph sets (`Marathon Tech`, `Swiss Block`, `Sacred Micro`) with directional Sobel contour strokes.
 - **5 Spatial Dither Matrices:** Bayer 8×8, Bayer 4×4, Blue Noise, Halftone 45° rosette screen, and Quantized poster contours.
 - **Always-On 3D Depth Relief:** Hold `W`/`A`/`S`/`D` (or click-drag) to tilt the glyph matrix in telephoto 3D bas-relief; scroll to zoom.
-- **16 Curated Artworks + Drag & Drop Your Own:** Built-in public-domain sacred chiaroscuro masterworks and procedural liturgical vectors—plus instant 100% local GPU transcoding for any PNG, JPG, WebP, AVIF, or SVG you drop onto the canvas.
+- **160 Curated Artworks & Emblems + Drag & Drop Your Own:** Built-in public-domain & CC0 collection of 52 Old Master paintings, 36 engravings & woodcuts, 38 icons, mosaics, manuscripts, stained glass & sculptures, and 34 procedural liturgical symbols in a searchable contact sheet—plus instant 100% local GPU transcoding for any PNG, JPG, WebP, AVIF, or SVG you drop onto the canvas.
 - **4K PNG & 20 Mbps MP4/WebM Capture:** Export crisp stills up to 3840px (`P`), live video (`V`), or automated 5-second kinetic loops in Native, 1:1, 4:5, 16:9, or 9:16.
 ```
 
@@ -625,7 +648,7 @@ Open-source MIT repo: **https://github.com/ovco/christ-is-ascii**
 - **Recommended Export:** `9:16` Vertical at 20 Mbps MP4 directly from Capture Studio (record cleanly at 60 FPS).
 
 ### 45-Second Visual Hook & Shot-by-Shot Script
-- **0:00–0:03 (Visual Hook):** Start full-screen on Mount Sinai *Christ Pantocrator* (`CIA-09`) in `Micro ASCII` + `Tau Ceti Dark`. Click once in `Shockwave` or swirl in `Navier` so thousands of crisp glyphs erupt like liquid light.
+- **0:00–0:03 (Visual Hook):** Start full-screen on Mount Sinai *Christ Pantocrator* (`CIA-009`) in `Micro ASCII` + `Tau Ceti Dark`. Click once in `Shockwave` or swirl in `Navier` so thousands of crisp glyphs erupt like liquid light.
   - *On-screen text:* `I turned 16th-century oil paintings into real-time fluid ASCII art`
 - **0:03–0:14 (3D Bas-Relief Reveal):** Hold `W`/`D` then `S`/`A` to smoothly tilt the entire glyph matrix in telephoto 3D relief and scroll zoom in close enough to read individual monospace characters.
   - *On-screen text:* `80,000 live glyphs · WebGPU Navier-Stokes + 3D bas-relief`
@@ -654,10 +677,10 @@ CHRIST IS ASCii is a real-time WebGPU (WGSL) & WebGL2 ASCII typography and fluid
 • 4-scale cascading multiscale curl turbulence across 16 interactive modes
 • 8 procedural glyph atlases & 5 spatial dither matrices (Bayer 8×8, Blue Noise, Halftone 45°)
 • Sub-2ms monocular 3D bas-relief depth (hold WASD to tilt, scroll to zoom)
-• 16 curated public-domain sacred masterworks & liturgical vectors + drag-and-drop for your own photos
+• 160 curated public-domain & CC0 sacred artworks & liturgical emblems (52 paintings, 36 engravings, 38 icons & sacred media, 34 procedural symbols) + drag-and-drop for your own photos
 • Free 4K PNG & 20 Mbps MP4/WebM export
 
-Artwork credits: Public Domain / CC0 museum collections (Museo del Prado, The Met Open Access, Hermitage, Gardner Museum, St. Catherine's Monastery) & Pietà photo by Stanislav Traykov (CC BY 2.5).
+Artwork credits: Public Domain / CC0 museum collections (National Gallery of Art Washington, Cleveland Museum of Art, The Met Open Access, Museo del Prado, Hermitage, Gardner Museum, St. Catherine's Monastery) & Pietà photo by Stanislav Traykov (CC BY 2.5).
 
 #WebGPU #ASCIIArt #CreativeCoding #FluidSimulation #Shaders #DigitalArt #GenerativeArt #Typography
 ```
@@ -672,7 +695,7 @@ Turn Renaissance chiaroscuro paintings (or any photo you drop in) into living 12
 ## 10. Visual Design & Curation Platforms (Pinterest, Behance, Dribbble, Are.na)
 
 ### 10A. Pinterest
-- **Asset Format:** Upload `4:5` (or `2:3`) 4K PNG exports with **Stamped HUD** enabled (`CIA-01` Velázquez, `CIA-07` Doré Light Lithograph, `CIA-09` Pantocrator, `CIA-14` Rose Window).
+- **Asset Format:** Upload `4:5` (or `2:3`) 4K PNG exports with **Stamped HUD** enabled (`CIA-001` Velázquez, `CIA-007` Doré Light Lithograph, `CIA-009` Pantocrator, `CIA-014` Rose Window).
 - **Destination Link:** `https://christ-is-ascii.pages.dev/`
 - **Pin Title:** `Free WebGPU ASCII Art & Fluid Typography Studio — Chiaroscuro Dither & 4K Export`
 - **Pin Description:**
@@ -691,7 +714,7 @@ Transform classic chiaroscuro paintings, engravings, sacred geometry, or your ow
 ```text
 CHRIST IS ASCii is a browser-native generative typography instrument exploring the intersection of 16th–17th century chiaroscuro masterworks, Swiss/Marathon micrographic UI systems, and real-time GPU fluid simulation.
 
-Designed as an immediate, zero-friction creative studio, the engine transcodes 16 curated sacred paintings, engravings, icons, and procedural liturgical emblems—or any user-uploaded image—into up to 80,000 live ASCII and vector glyphs running at 60–120 FPS.
+Designed as an immediate, zero-friction creative studio, the engine transcodes 160 curated sacred artworks & sculpted liturgical emblems (52 Old Master paintings, 36 engravings & woodcuts, 38 icons, mosaics, manuscripts, stained glass & sculptures, and 34 procedural symbols)—or any user-uploaded image—into up to 80,000 live ASCII and vector glyphs running at 60–120 FPS.
 
 Key visual systems featured in this study:
 01 / Eight Procedural 24-Slot Glyph Atlases (Micro ASCII, Serif Roman, Code Mono, Latin Caps, Dense ASCII, Marathon Tech, Swiss Block, Sacred Micro) with Sobel directional contour extraction.
