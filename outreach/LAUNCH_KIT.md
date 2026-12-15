@@ -794,7 +794,7 @@ Invoke-RestMethod `
 
 ### 3. Bing Webmaster Tools
 - Portal: `https://www.bing.com/webmasters`
-- Verification is **pre-baked** in `index.html` (`msvalidate.01: 0411B6D319DBA44AD766594D48D87BE18`) — click **Verify** immediately after live deploy (or import from Google Search Console).
+- Verification is **pre-baked** in both `index.html` (`msvalidate.01: 0411B6D319DBA4AD766594D48D87BE18`) and `/BingSiteAuth.xml` — click **Verify** immediately after live deploy (or import from Google Search Console).
 - Submit `https://christ-is-ascii.pages.dev/sitemap.xml` and confirm IndexNow status.
 
 ### 4. Social Link Card & AI-Crawler Smoke Checks
