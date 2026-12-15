@@ -10,6 +10,7 @@
 [![WebGPU WGSL](https://img.shields.io/badge/WebGPU-WGSL_Compute-00E5FF?style=for-the-badge&labelColor=090A0C)](https://christ-is-ascii.pages.dev/)
 [![WebGL2 Parity](https://img.shields.io/badge/WebGL2-1:1_Fallback-EBEAE4?style=for-the-badge&labelColor=090A0C)](https://christ-is-ascii.pages.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B6BFF?style=for-the-badge&labelColor=090A0C)](./LICENSE)
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
 <br />
 

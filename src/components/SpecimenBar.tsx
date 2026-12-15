@@ -29,48 +29,64 @@ export function SpecimenBar({ preset }: SpecimenBarProps) {
         )}
       </div>
 
-      <div className="shortcut-strip" aria-label="Interaction and keyboard shortcuts">
-        <span className="kbd-item">
-          <kbd className="kbd-key">RMB</kbd>
-          <span>Brush</span>
-        </span>
-        <span className="kbd-item">
-          <kbd className="kbd-key">WASD</kbd>
-          <span>3D</span>
-        </span>
-        <span className="kbd-item">
-          <kbd className="kbd-key">WHEEL</kbd>
-          <span>Zoom</span>
-        </span>
-        <span className="kbd-item">
-          <kbd className="kbd-key">X</kbd>
-          <span>Random</span>
-        </span>
-        <span className="kbd-item">
-          <kbd className="kbd-key">T</kbd>
-          <span>Theme</span>
-        </span>
-        <span className="kbd-item">
-          <kbd className="kbd-key">R</kbd>
-          <span>Calm</span>
-        </span>
-        <span className="kbd-item">
-          <kbd className="kbd-key">P</kbd>
-          <span>PNG</span>
-        </span>
-        <span className="kbd-item">
-          <kbd className="kbd-key">V</kbd>
-          <span>REC</span>
-        </span>
-        <span className="kbd-item">
-          <kbd className="kbd-key">H</kbd>
-          <span>Zen</span>
-        </span>
-        <span className="kbd-item">
-          <kbd className="kbd-key">[</kbd>
-          <kbd className="kbd-key">]</kbd>
-          <span>Subject</span>
-        </span>
+      <div className="specimen-right">
+        <a
+          className="osa-badge-link"
+          href="https://www.opensourcealternatives.to"
+          target="_blank"
+          rel="noopener"
+          title="As seen on Open Source Alternatives"
+        >
+          <img
+            src="https://www.opensourcealternatives.to/badge-osa.svg"
+            alt="As seen on Open Source Alternatives"
+            className="osa-badge-img"
+          />
+        </a>
+
+        <div className="shortcut-strip" aria-label="Interaction and keyboard shortcuts">
+          <span className="kbd-item">
+            <kbd className="kbd-key">RMB</kbd>
+            <span>Brush</span>
+          </span>
+          <span className="kbd-item">
+            <kbd className="kbd-key">WASD</kbd>
+            <span>3D</span>
+          </span>
+          <span className="kbd-item">
+            <kbd className="kbd-key">WHEEL</kbd>
+            <span>Zoom</span>
+          </span>
+          <span className="kbd-item">
+            <kbd className="kbd-key">X</kbd>
+            <span>Random</span>
+          </span>
+          <span className="kbd-item">
+            <kbd className="kbd-key">T</kbd>
+            <span>Theme</span>
+          </span>
+          <span className="kbd-item">
+            <kbd className="kbd-key">R</kbd>
+            <span>Calm</span>
+          </span>
+          <span className="kbd-item">
+            <kbd className="kbd-key">P</kbd>
+            <span>PNG</span>
+          </span>
+          <span className="kbd-item">
+            <kbd className="kbd-key">V</kbd>
+            <span>REC</span>
+          </span>
+          <span className="kbd-item">
+            <kbd className="kbd-key">H</kbd>
+            <span>Zen</span>
+          </span>
+          <span className="kbd-item">
+            <kbd className="kbd-key">[</kbd>
+            <kbd className="kbd-key">]</kbd>
+            <span>Subject</span>
+          </span>
+        </div>
       </div>
     </footer>
   );
