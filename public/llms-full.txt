@@ -1,0 +1,179 @@
+# CHRIST IS ASCii — Complete Technical, Creative & Attribution Reference
+
+> Free real-time WebGPU & WebGL2 micrographic ASCII art and fluid physics studio by ovco. Transforms sacred chiaroscuro masterworks, procedural liturgical geometry, and user-uploaded photos into living typography at 60–120 FPS in the browser with 2D incompressible Navier-Stokes & Hybrid PIC/FLIP fluid dynamics, 4-scale cascading multiscale noise, always-on telephoto 3D depth relief, and 4K PNG / 20 Mbps MP4 video export.
+
+- **Live URL:** https://christ-is-ascii.pages.dev/
+- **GitHub Repository:** https://github.com/ovco/christ-is-ascii
+- **Creator Hub:** https://wallstreetcoder.pages.dev/
+- **Author:** ovco
+- **License:** MIT License (code); Public Domain / CC0 / CC BY 2.5 (curated artwork presets, detailed below)
+- **Pricing:** Free ($0 USD, no account, no paywall, no watermark requirement, 100% client-side GPU processing)
+
+---
+
+## 1. Architecture & Rendering Pipeline
+
+CHRIST IS ASCii ships a dual-backend GPU engine built with **TypeScript**, **React 18**, **Vite**, native **WebGPU (WGSL)**, and a 1:1 feature-parity **WebGL2** fallback.
+
+### WebGPU Compute & Render Passes (`WGSL`)
+1. **Adaptive Auto-Levels & Monocular Bas-Relief Depth (`<2 ms` CPU pre-pass on load):**
+   - Computes per-image black floor and white ceiling bounds so museum-glare dark backdrops drop cleanly to obsidian while compressed Baroque highlights use the full tonal ramp.
+   - Runs a 128×128 5-cue sculptural bas-relief depth estimator (chiaroscuro luminance, foreground mask elevation, warm/cool aerial perspective, local Sobel focal sharpness, and center/lower-ground curvature, smoothed by dual separable box blurs) and uploads it as a GPU depth texture.
+2. **Analyze Compute Pass (`analyze.wgsl`, workgroup 256):**
+   - Evaluates up to **80,000 glyph cells** (`cellSize` 4px–22px) using 4-tap box supersampling, perceptual shadow-lifting / lithographic tone curves, 3×3 Sobel directional gradient extraction (`|`, `-`, `/`, `\`), and spatially-locked quantization across 5 dither matrices.
+3. **128×96 Incompressible Navier-Stokes + Hybrid PIC/FLIP Fluid Solver (`fluid.wgsl`, 7 GPU compute stages):**
+   - `cs_advect`: Semi-Lagrangian bilinear velocity & dye advection + zero-atomic FLIP particle-to-grid (P2G) momentum gather.
+   - `cs_splat`: Brush-SDF pointer jets (Circle, Cross, Diamond, Wave Bar), shockwave bursts, buoyancy, and optional ambient forcing.
+   - `cs_curl`: Scalar vorticity field computation (`dv_y/dx - dv_x/dy`).
+   - `cs_vorticity`: Vorticity confinement (`F = eps * (N × curl)`) for crisp Kelvin-Helmholtz fluid filaments.
+   - `cs_divergence`: Velocity divergence calculation with pressure warm-start decay.
+   - `cs_pressure`: 12× Jacobi pressure projection iterations enforcing divergence-free incompressibility (`∇·v = 0`).
+   - `cs_gradient_subtract`: Pressure gradient subtraction and packed `vec4f(vx, vy, dye, curl)` output for the glyph grid.
+4. **Fluid-Kinetic & Multiscale-Noise Physics Compute Pass (`physics.wgsl`):**
+   - Couples a CFL-stable (`<= 0.42`) 2D damped shallow-water wave PDE with the 128×96 Navier-Stokes/FLIP field and **4-scale cascading recursive multiscale noise** plus Golden-Angle rotated (`37°`, `113°`, `197°`) domain-warped fBm and divergence-free curl turbulence.
+   - Updates a 48-byte `CellState` per cell (wave height, velocity, surface slope, optical energy, crest breath scale, wake memory, displacement, micro-rotation, vorticity).
+5. **Instanced Micrographic Glyph Render Pass (`render.wgsl`):**
+   - Renders instanced quads sampled from a 1536×64 (24-slot × 64×64px) procedural glyph atlas (`16 density slots + 4 Sobel directional strokes + 4 kinetic glitch accents`), with source chroma blending, harmonic wave-crest shimmer, slope-aligned RGB chromatic prism sheen, and always-on telephoto 3D depth-relief projection.
+6. **WebGL2 Fallback Engine (`WebGl2AsciiEngine.ts` + `WebGlFluidSolver.ts`):**
+   - Automatically engages when `navigator.gpu` is unavailable (e.g., older browsers or restricted environments), preserving all 16 force modes, 8 glyph atlases, 5 dither modes, 12 colorways, 3D depth relief, and PNG/video capture.
+
+---
+
+## 2. All 16 Fluid, Optical & Kinetic Force Modes
+
+| Code | ID | Label | Description |
+| :--- | :--- | :--- | :--- |
+| `W-01` | `ripple` | Water Ripple | True 2D shallow-water wave ripples gliding organically across the intact artwork. |
+| `W-02` | `tide` | Radial Tide | Expanding concentric light rings pulsing softly from pointer clicks and glides. |
+| `W-03` | `wake` | Silk Wake | Smooth laminar fluid trails following pointer movement with luminous curl sheen. |
+| `W-04` | `scan-beam` | Light Sweep | Architectural light shaft sweeping cleanly across contours and outlines. |
+| `W-05` | `harmonic` | Harmonic | Tranquil dual-source interference waves shimmering across the matrix. |
+| `W-06` | `caustic` | Caustic Drift | Refracted cathedral water caustics undulating gently over the image. |
+| `W-07` | `incense` | Incense Plume | Rising buoyant smoke curls with multiscale curl turbulence drifting upward from pointer. |
+| `W-08` | `navier` | Navier | Real 2D incompressible Navier-Stokes fluid dynamics with vorticity confinement, 12-pass pressure projection, and optical dye currents. |
+| `W-09` | `aurora` | Aurora Veil | Flowing luminous vertical and diagonal curtain ribbons driven by domain-warped fluid noise. |
+| `W-10` | `rain` | Rain Drops | Contemplative multi-point fluid droplets pattering gently across the matrix, focused around pointer. |
+| `W-11` | `ink-bloom` | Ink Bloom | Organic fluid watercolor and ink diffusion blooms unfurling along turbulent noise filaments. |
+| `W-12` | `flip` | FLIP Fluid | Bridson Hybrid PIC/FLIP particle-grid fluid simulation with incompressible pressure-projected glyph flow and momentum transfer. |
+| `W-13` | `magnetic` | Magnetic | Radial repel on glide or gravity-well attract on press, sculpted by curl-noise turbulence. |
+| `W-14` | `vortex` | Vortex | Kinetic orbital tangential vortex with curl vorticity spin; press to reverse and intensify swirl. |
+| `W-15` | `shockwave` | Shockwave | High-impact expanding radial blast waves with turbulent wavefront lift and chromatic trails. |
+| `W-16` | `crumble` | Crumble | Gravity-release crumble with turbulent air drift, floor bounce, and graceful auto-reform. |
+
+---
+
+## 3. All 8 ASCII Character & Vector Glyph Atlases
+
+Each atlas is generated client-side at 64×64px per glyph (24 slots = 1536×64px: 16 monotonic tonal slots, 4 directional Sobel edge strokes `| - / \`, and 4 kinetic crest accents):
+
+1. **`G-01` Micro ASCII (`micro-ascii`):** Pure monospace character ramp ` .,:;-=+*xX%&$#@` (JetBrains Mono) with crisp directional contour strokes.
+2. **`G-02` Serif Roman (`serif-roman`):** Classical Roman serif character ramp ` .,':;iltrcvnumW` (Georgia / Palatino) inspired by Renaissance manuscript plates.
+3. **`G-03` Code Mono (`code-mono`):** Architectural monospace code syntax ramp ` .':;!/()[]{}=#@` with sharp punctuation geometry.
+4. **`G-04` Latin Caps (`latin-caps`):** Epigraphic Roman capitals ` ·,:ITLVCSAORHEM` evoking carved liturgical stone inscriptions.
+5. **`G-05` Dense ASCII (`dense-ascii`):** 16-step pure classic ASCII typography ` .~:-+=*vxX%&$#@` with progressive coverage and zero solid blocks.
+6. **`G-06` Marathon Tech (`marathon-tech`):** Procedural vector micro-dots, corner registration brackets, optical reticles, crosshairs, and telemetry plates.
+7. **`G-07` Swiss Block (`swiss-block`):** Architectural box-drawing rules, silkscreen dot/checker screens, H-beams, and geometric bars.
+8. **`G-08` Sacred Micro (`sacred-micro`):** Custom procedural vector Latin crosses, Jerusalem crosses, Chi-Rho monograms, 4- & 8-point Byzantine stars, and Orthodox three-bar crosses.
+
+---
+
+## 4. All 5 Spatial Dither Matrices
+
+- **`D-01` Bayer 8×8 (`bayer8`):** 64-level ordered crosshatch woven across 4 tonal intervals, tuned for chiaroscuro paintings and engravings.
+- **`D-02` Bayer 4×4 (`bayer4`):** Punchy 16-level retro industrial graphic matrix.
+- **`D-03` Blue Noise (`blue-noise`):** High-frequency Interleaved Gradient Noise (IGN) stochastic stipple eliminating banding.
+- **`D-04` Halftone 45° (`halftone`):** True multi-cell 45°-rotated circular lithograph rosette screen (period 4.4 cells).
+- **`D-05` Quantized (`quantized`):** Zero-dither hard 5-band Swiss topographic poster contours.
+
+---
+
+## 5. Brush Shapes & 12 Dark/Light Colorways
+
+### 4 SDF Brush Footprints (`BRUSH // FIELD`)
+- **`S-01` Circle (`circle`):** Isotropic circular droplet and concentric ripple footprint.
+- **`S-02` Cross (`cross`):** Parametric cruciform SDF with live **Proportion** (`0` equilateral Greek `+` to `1` elongated Christian/Latin cross) and **Arm Thickness** (`0.08–0.55`).
+- **`S-03` Diamond (`diamond`):** Faceted liturgical diamond wavefront.
+- **`S-04` Wave Bar (`bar`):** Wide architectural linear wavefront.
+
+### 12 Colorways (6 Families × Dark Obsidian & Light Archival Paper)
+1. **TAU CETI // LIME** — Dark `#090A0C` / `#C0FE04` | Light `#F3F2EC` / `#5A9400`
+2. **TRAXUS // VERMILION** — Dark `#0D0E10` / `#FF3B1D` | Light `#F5F2EC` / `#D92B0F`
+3. **SEKIGUCHI // COBALT** — Dark `#0A0C12` / `#3B6BFF` | Light `#F2F1EC` / `#1E4BFF`
+4. **UESC // CYAN** — Dark `#070B14` / `#00E5FF` | Light `#EEF3F7` / `#007A99`
+5. **SANCTUM // VIOLET** — Dark `#0A0810` / `#A855F7` | Light `#F4F1F8` / `#7C2AE8`
+6. **ICON // AUREATE** — Dark `#0B0A08` / `#E6B83C` | Light `#F6F2E7` / `#A87608`
+
+---
+
+## 6. Interactive Controls & Keyboard Shortcuts
+
+| Input | Action |
+| :--- | :--- |
+| **Mouse Hover / Glide** | Drives real-time fluid currents, ripples, and subtle 3D parallax |
+| **Left Click** | Emits concentric ripple / shockwave burst at cursor |
+| **Left Click & Drag** | Active fluid stroke + 3D telephoto perspective pivot |
+| **Right Click (Stationary)** | Opens floating `BRUSH // FIELD` context menu |
+| **Right Click & Drag** | Scrubs live **Intensity** (`0%–100%`) with floating micro-HUD |
+| **Scroll Wheel** | Smooth telephoto camera dolly zoom (`0.76×–1.34×`) |
+| **`W` `A` `S` `D`** | Magnetic 3D depth-relief telephoto tilt (auto-springs to 0° on release) |
+| **`0`** | Smoothly resets telephoto camera zoom to `1.00×` |
+| **`X` / `Shift + X`** | Randomizes style/palette/dither/glyph/force (`Shift+X` includes artwork) |
+| **`T`** | Toggles Dark Obsidian / Light Archival Paper colorway |
+| **`H` / `Esc`** | Toggles Zen Mode (UI-free full-bleed canvas) / closes popovers |
+| **`Space`** | Fires centered wave pulse |
+| **`R`** | Calms / reforms the fluid and kinetic glyph field |
+| **`P`** | Exports crisp high-DPI PNG snapshot (1× HD, 2× Retina, or 4K Master) |
+| **`V`** | Starts / stops live 20 Mbps 60 FPS MP4/WebM video capture |
+| **`[` / `]`** | Previous / Next curated or uploaded artwork |
+| **Drag & Drop Image** | Instantly transcodes local PNG, JPG, WebP, AVIF, GIF, BMP, or SVG on GPU |
+
+---
+
+## 7. Export & Capture Studio Specifications
+
+- **High-DPI PNG Snapshots:** Rendered via dedicated offscreen GPU texture readback (`renderSnapshot`) to guarantee razor-sharp glyphs with zero blank-swapchain issues. Supports **1× HD** (1440px), **2× Retina** (2400px), and **4K Master** (3840px long edge).
+- **20 Mbps Video Capture:** Hardware-friendly H.264 MP4 (`avc1.640028` / `avc1.42E01E`) with automatic VP9/VP8 WebM fallback at **20 Mbps**, capped cleanly to H.264 Level 4.0 pixel budget (`<= 1920×1080`) for smooth 60 FPS recording.
+- **5-Second Kinetic Loop:** Automated one-click 5-second procedural kinetic choreography capture.
+- **Aspect Ratios & Framing:** `Native`, `1:1 Square`, `4:5 Portrait`, `16:9 Wide`, `9:16 Vertical` — toggleable between **Clean** (artwork only) and **Stamped Vector HUD** (specimen code, title, artist, year, palette, dither, force mode, cell count, and attribution).
+
+---
+
+## 8. Curated Artwork Catalogue & License Attributions (CIA-01 – CIA-16)
+
+| Code | Title | Artist | Year | Source & License |
+| :--- | :--- | :--- | :--- | :--- |
+| `CIA-01` | *Christ Crucified* (*Cristo crucificado*) | Diego Velázquez | c. 1632 | Museo del Prado, Madrid · Public Domain (PD-Art) |
+| `CIA-02` | *The Calling of Saint Matthew* | Caravaggio | 1599–1600 | San Luigi dei Francesi, Rome · CC0 / Public Domain |
+| `CIA-03` | *The Incredulity of Saint Thomas* | Caravaggio | c. 1601–1602 | Bildergalerie Sanssouci, Potsdam · Public Domain (PD-Art) |
+| `CIA-04` | *The Storm on the Sea of Galilee* | Rembrandt van Rijn | 1633 | Isabella Stewart Gardner Museum · Public Domain (PD-Art) |
+| `CIA-05` | *The Return of the Prodigal Son* | Rembrandt van Rijn | c. 1668–1669 | State Hermitage Museum · Public Domain (PD-Art) |
+| `CIA-06` | *Christ Carrying the Cross* | El Greco | c. 1577–1587 | The Metropolitan Museum of Art (Acc. 1975.1.145) · CC0 |
+| `CIA-07` | *The Creation of Light* (Genesis 1:3) | Gustave Doré | 1866 | *La Grande Bible de Tours* · Public Domain (PD-old-100) |
+| `CIA-08` | *The Three Crosses* (State IV Drypoint) | Rembrandt van Rijn | c. 1660 | The Metropolitan Museum of Art (ID 359757) · CC0 |
+| `CIA-09` | *Christ Pantocrator* (Mount Sinai) | Byzantine Master | 6th Century | St. Catherine's Monastery, Mount Sinai · Public Domain (PD-old-100) |
+| `CIA-10` | *Pietà* (Carrara Marble) | Michelangelo Buonarroti | 1498–1499 | St. Peter's Basilica · Sculpture PD · Photo: Stanislav Traykov (**CC BY 2.5**) |
+| `CIA-11` | *Chi-Rho Labarum* (☧ · Alpha & Omega) | Procedural Sacred Vector | 4th C. Motif | Procedural 1024px Vector Canvas · CC0 |
+| `CIA-12` | *Jerusalem Cross* | Procedural Sacred Vector | 11th C. Motif | Procedural 1024px Vector Canvas · CC0 |
+| `CIA-13` | *Sacred Heart* | Procedural Sacred Vector | Devotional Emblem | Procedural 1024px Vector Canvas · CC0 |
+| `CIA-14` | *Cathedral Rose Window* (12-Fold Tracery) | Procedural Sacred Vector | 13th C. Motif | Procedural 1024px Vector Canvas · CC0 |
+| `CIA-15` | *Ichthys* (ΙΧΘΥΣ · Vesica Arc) | Procedural Sacred Vector | 2nd C. Motif | Procedural 1024px Vector Canvas · CC0 |
+| `CIA-16` | *Orthodox Three-Bar Cross* | Procedural Sacred Vector | Byzantine Motif | Procedural 1024px Vector Canvas · CC0 |
+
+---
+
+## 9. Frequently Asked Questions
+
+**What is CHRIST IS ASCii?**
+CHRIST IS ASCii is a free browser-based WebGPU & WebGL2 creative coding and ASCII art studio. It transforms 16 curated sacred chiaroscuro artworks and procedural liturgical emblems—or any image you drag and drop—into real-time interactive micrographic typography driven by 2D Navier-Stokes & Hybrid PIC/FLIP fluid physics and 4-scale cascading multiscale noise.
+
+**Can I upload my own photos or illustrations? Are they sent to a server?**
+Yes. Click **Upload** or drag and drop any PNG, JPG, WebP, AVIF, GIF, BMP, or SVG anywhere onto the canvas. All decoding, depth estimation, ASCII dithering, fluid simulation, and exports execute 100% locally on your GPU—your files never leave your browser.
+
+**Does CHRIST IS ASCii require WebGPU?**
+WebGPU (`WGSL` compute shaders) is used automatically in modern Chromium, Edge, Safari, and Firefox builds for maximum throughput up to 80,000 cells at 120 FPS. On browsers or devices without WebGPU, it falls back seamlessly to a 1:1 feature-parity WebGL2 engine.
+
+**What photo and video formats can I export?**
+You can export lossless PNG stills at 1× HD (1440px), 2× Retina (2400px), or 4K Master (3840px), record live interactive sessions at 20 Mbps (H.264 MP4 or VP9 WebM), or capture automated 5-second kinetic loops in Native, 1:1, 4:5, 16:9, or 9:16 aspect ratios—either clean or with a stamped Marathon vector telemetry HUD.
+
+**Is it open source and free to use?**
+Yes. The web studio at https://christ-is-ascii.pages.dev/ is completely free with no login or subscription, and the source code is released under the MIT License at https://github.com/ovco/christ-is-ascii.

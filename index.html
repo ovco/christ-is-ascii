@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="darkreader-lock" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090A0C" />
+
+    <title>CHRIST IS ASCii — Free WebGPU ASCII Art &amp; Fluid Physics Studio</title>
+    <meta
+      name="description"
+      content="Free browser-based WebGPU &amp; WebGL2 ASCII art and fluid physics studio. Transform 16 sacred chiaroscuro masterworks or your own photos into living micrographic typography with real-time 2D Navier-Stokes &amp; Hybrid PIC/FLIP fluid dynamics, 4-scale cascading multiscale noise, 8 ASCII character atlases, 5 spatial dither matrices, telephoto 3D depth relief, and 4K PNG &amp; 20 Mbps MP4 export."
+    />
+    <meta
+      name="keywords"
+      content="WebGPU ASCII art generator, interactive fluid physics ASCII studio, WGSL compute shader art, Navier-Stokes browser fluid simulation, PIC FLIP fluid WebGPU, Bayer dithering ASCII converter, sacred art ASCII typography, chiaroscuro ASCII generator, creative coding WebGPU studio, free 4K ASCII art exporter"
+    />
+    <meta name="author" content="ovco" />
+    <meta name="application-name" content="CHRIST IS ASCii" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <!-- Search Console & Webmaster Ownership Verification -->
+    <meta
+      name="google-site-verification"
+      content="gdjWk6x3UxPXtTUU_UCOs7JqgedvlmS7fvzO6eU7jmQ"
+    />
+    <meta name="msvalidate.01" content="0411B6D319DBA44AD766594D48D87BE18" />
+
+    <!-- Canonical, Manifest, Icons & AI Search (GEO) Discovery -->
+    <link rel="canonical" href="https://christ-is-ascii.pages.dev/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="LLM Documentation (llms.txt)"
+      href="https://christ-is-ascii.pages.dev/llms.txt"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="CHRIST IS ASCii" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://christ-is-ascii.pages.dev/" />
+    <meta
+      property="og:title"
+      content="CHRIST IS ASCii — Free WebGPU ASCII Art &amp; Fluid Physics Studio"
+    />
+    <meta
+      property="og:description"
+      content="Transform sacred chiaroscuro masterworks or any custom image into living WebGPU ASCII typography with real-time 2D Navier-Stokes &amp; PIC/FLIP fluid physics, 4-scale multiscale noise, 8 glyph atlases, always-on 3D depth relief, and 4K PNG / 20 Mbps MP4 export."
+    />
+    <meta property="og:image" content="https://christ-is-ascii.pages.dev/og-card.png" />
+    <meta property="og:image:secure_url" content="https://christ-is-ascii.pages.dev/og-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta
+      property="og:image:alt"
+      content="CHRIST IS ASCii — WebGPU micrographic ASCII art and 2D Navier-Stokes fluid physics studio rendering sacred chiaroscuro typography"
+    />
+
+    <!-- Summary Large Image Card (Bluesky, Discord, LinkedIn, Slack, Reddit, Mastodon, Telegram) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="CHRIST IS ASCii — Free WebGPU ASCII Art &amp; Fluid Physics Studio"
+    />
+    <meta
+      name="twitter:description"
+      content="Free browser-based WebGPU &amp; WebGL2 ASCII studio with real-time Navier-Stokes &amp; PIC/FLIP fluid physics, 4-scale multiscale noise, 8 ASCII character atlases, telephoto 3D depth relief, and 4K PNG / 20 Mbps MP4 export."
+    />
+    <meta name="twitter:image" content="https://christ-is-ascii.pages.dev/og-card.png" />
+    <meta
+      name="twitter:image:alt"
+      content="CHRIST IS ASCii — WebGPU micrographic ASCII art and fluid physics studio preview"
+    />
+
+    <!-- Fonts: Space Grotesk + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+
+    <!-- Structured Data (@graph: WebApplication/SoftwareApplication, WebSite, FAQPage) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": ["WebApplication", "SoftwareApplication"],
+            "@id": "https://christ-is-ascii.pages.dev/#app",
+            "name": "CHRIST IS ASCii",
+            "alternateName": "CHRIST IS ASCii — WebGPU Micrographic Physics Studio",
+            "url": "https://christ-is-ascii.pages.dev/",
+            "image": "https://christ-is-ascii.pages.dev/og-card.png",
+            "screenshot": "https://christ-is-ascii.pages.dev/og-card.png",
+            "description": "Free interactive WebGPU & WebGL2 ASCII art and fluid physics studio transforming sacred chiaroscuro masterworks, procedural liturgical geometry, and custom uploaded images into living typography with real-time 2D Navier-Stokes & Hybrid PIC/FLIP fluid dynamics, 4-scale cascading multiscale noise, 16 interactive modes, 8 ASCII character atlases, 5 spatial dither matrices, always-on telephoto 3D depth relief, 12 dark/light colorways, and 4K PNG / 20 Mbps MP4 video export.",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Digital Art & WebGPU Shader Studio",
+            "operatingSystem": "Web (WebGPU / WebGL2)",
+            "browserRequirements": "Modern desktop or mobile browser with WebGPU or WebGL2 support",
+            "softwareVersion": "1.0.0",
+            "isAccessibleForFree": true,
+            "license": "https://opensource.org/licenses/MIT",
+            "codeRepository": "https://github.com/ovco/christ-is-ascii",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "@id": "https://github.com/ovco#person",
+              "name": "ovco",
+              "url": "https://github.com/ovco",
+              "sameAs": [
+                "https://wallstreetcoder.pages.dev/"
+              ]
+            },
+            "featureList": [
+              "Native WebGPU WGSL compute pipeline up to 80,000 live glyph cells with automatic 1:1 WebGL2 fallback",
+              "128x96 2D incompressible Navier-Stokes fluid solver with vorticity confinement and 12-pass Jacobi pressure projection",
+              "Bridson Hybrid PIC/FLIP particle-grid fluid simulation with momentum transfer",
+              "4-scale cascading recursive multiscale noise and Golden-Angle domain-warped curl turbulence",
+              "16 real-time fluid, optical, and kinetic interaction modes including Water Ripple, Navier, FLIP Fluid, Caustic Drift, Incense Plume, Ink Bloom, Shockwave, and Crumble",
+              "8 ASCII character and procedural vector glyph atlases with 3x3 Sobel directional contour extraction",
+              "5 spatial dither matrices: Bayer 8x8, Bayer 4x4, Blue Noise (IGN), Halftone 45-degree rosette, and Quantized contours",
+              "Always-on monocular 5-cue telephoto 3D bas-relief depth projection with WASD spring-back tilt and scroll dolly zoom",
+              "16 curated sacred chiaroscuro masterworks and procedural liturgical vectors plus 100% local drag-and-drop image upload",
+              "12 Marathon Graphic Realism colorways across 6 dark obsidian and light archival paper families",
+              "Offscreen 4K Master (3840px) lossless PNG export and 20 Mbps 60 FPS MP4/WebM live video & 5-second kinetic loop recording"
+            ],
+            "keywords": "WebGPU, WGSL, WebGL2, ASCII art generator, Navier-Stokes fluid simulation, PIC FLIP fluid, multiscale noise, Bayer dithering, creative coding, sacred chiaroscuro art, 4K PNG export"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://christ-is-ascii.pages.dev/#website",
+            "name": "CHRIST IS ASCii",
+            "url": "https://christ-is-ascii.pages.dev/",
+            "description": "Free WebGPU ASCII Art & Fluid Physics Studio transforming sacred chiaroscuro masterworks and custom uploads into living micrographic typography.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://github.com/ovco#person"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://christ-is-ascii.pages.dev/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is CHRIST IS ASCii?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CHRIST IS ASCii is a free browser-based WebGPU and WebGL2 ASCII art and fluid physics studio. It transforms 16 curated sacred chiaroscuro paintings, engravings, icons, and procedural liturgical emblems—or any custom photo you upload—into living micrographic typography driven by real-time 2D Navier-Stokes and Hybrid PIC/FLIP fluid dynamics, 4-scale cascading multiscale noise, and telephoto 3D depth relief."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I upload my own photos or artwork to convert into ASCII fluid art?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Drag and drop any PNG, JPG, WebP, AVIF, GIF, BMP, or SVG directly onto the canvas (or click Upload in the top bar). All image decoding, adaptive auto-levels, monocular depth estimation, ASCII dithering, fluid physics, and exports run 100% locally on your GPU—your images are never uploaded to a remote server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which browsers support CHRIST IS ASCii? Do I need WebGPU?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Modern versions of Chrome, Edge, Safari, and Firefox with WebGPU run the native WGSL compute and render pipelines at up to 80,000 cells and 60–120 FPS. On browsers or devices without WebGPU, CHRIST IS ASCii automatically falls back to a 1:1 feature-parity WebGL2 engine so every mode, glyph atlas, dither matrix, and export option works seamlessly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export 4K PNG images and MP4 videos from CHRIST IS ASCii?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Open Capture Studio (or press P for PNG / V for live video) to export crisp offscreen GPU PNG stills up to 4K Master (3840px long edge), record 20 Mbps 60 FPS H.264 MP4 or VP9 WebM live sessions, or capture automated 5-second kinetic loops in Native, 1:1, 4:5, 16:9, or 9:16 aspect ratios—either clean or with a stamped vector telemetry HUD."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What artworks and fluid physics simulations are built into CHRIST IS ASCii?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The studio ships with 16 curated specimens—including the 6th-century Mount Sinai Christ Pantocrator, Diego Velázquez's Christ Crucified, Caravaggio, Rembrandt, El Greco, Gustave Doré, Michelangelo's Pietà, and 6 procedural sacred vector emblems—paired with 16 real-time physics modes including 2D incompressible Navier-Stokes with vorticity confinement, Bridson Hybrid PIC/FLIP fluid, shallow-water ripples, caustics, incense plumes, ink bloom, shockwaves, and 4-scale cascading multiscale turbulence."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Synchronous Pre-Paint Obsidian Surface (Zero White Flash) -->
+    <style>
+      html,
+      body,
+      #root {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #090A0C;
+        color: #EBEAE4;
+        overflow: hidden;
+        color-scheme: dark;
+        -webkit-font-smoothing: antialiased;
+        font-synthesis: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <noscript>
+      <style>
+        html,
+        body {
+          overflow: auto !important;
+          height: auto !important;
+        }
+        .noscript-studio {
+          max-width: 820px;
+          margin: 0 auto;
+          padding: 48px 24px 72px;
+          font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+          line-height: 1.6;
+          color: #EBEAE4;
+          background: #090A0C;
+        }
+        .noscript-studio h1 {
+          margin: 0 0 12px;
+          font-size: 2rem;
+          letter-spacing: 0.04em;
+        }
+        .noscript-studio h2 {
+          margin: 28px 0 8px;
+          font-size: 1.1rem;
+          color: #C0FE04;
+          font-family: "JetBrains Mono", monospace;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+        }
+        .noscript-studio p,
+        .noscript-studio li {
+          color: #D2D1CA;
+        }
+        .noscript-studio a {
+          color: #C0FE04;
+        }
+        .noscript-notice {
+          border: 1px solid #C0FE04;
+          background: #121417;
+          padding: 14px 18px;
+          margin: 20px 0 28px;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 0.9rem;
+        }
+      </style>
+      <main class="noscript-studio">
+        <h1>CHRIST IS ASCii — Free WebGPU ASCII Art &amp; Fluid Physics Studio</h1>
+        <p>
+          An interactive browser-based WebGPU &amp; WebGL2 micrographic typography studio that
+          transforms sacred chiaroscuro masterworks, procedural liturgical geometry, and your own
+          uploaded images into living ASCII art powered by real-time fluid dynamics.
+        </p>
+        <div class="noscript-notice">
+          JavaScript with WebGPU or WebGL2 is required to run the live interactive GPU studio.
+          Enable JavaScript in a modern browser to launch the real-time shader canvas.
+        </div>
+        <h2>Key Capabilities</h2>
+        <ul>
+          <li>
+            <strong>Dual GPU Compute Architecture:</strong> Native WebGPU WGSL compute &amp;
+            render pipelines up to 80,000 live glyph cells at 60–120 FPS, with automatic 1:1
+            WebGL2 fallback parity.
+          </li>
+          <li>
+            <strong>Real-Time 2D Navier-Stokes &amp; Hybrid PIC/FLIP Fluid Solver:</strong> 128×96
+            incompressible fluid dynamics with vorticity confinement, 12-pass Jacobi pressure
+            projection, Bridson PIC/FLIP momentum transfer, and 4-scale cascading multiscale noise.
+          </li>
+          <li>
+            <strong>16 Interactive Fluid &amp; Kinetic Modes:</strong> Water Ripple, Radial Tide,
+            Silk Wake, Light Sweep, Harmonic, Caustic Drift, Incense Plume, Navier, Aurora Veil,
+            Rain Drops, Ink Bloom, FLIP Fluid, Magnetic, Vortex, Shockwave, and Crumble.
+          </li>
+          <li>
+            <strong>8 Glyph Atlases &amp; 5 Spatial Dither Matrices:</strong> Micro ASCII, Serif
+            Roman, Code Mono, Latin Caps, Dense ASCII, Marathon Tech, Swiss Block, and Sacred Micro
+            paired with Bayer 8×8, Bayer 4×4, Blue Noise, Halftone 45°, and Quantized contours.
+          </li>
+          <li>
+            <strong>Always-On Telephoto 3D Depth Relief:</strong> Sub-2ms monocular 5-cue
+            sculptural depth projection with WASD magnetic tilt and smooth scroll dolly zoom.
+          </li>
+          <li>
+            <strong>16 Sacred Artworks + Local Upload &amp; 4K Export:</strong> Explore masterworks
+            by Velázquez, Caravaggio, Rembrandt, El Greco, Doré, Michelangelo, and Mount Sinai
+            icons—or drop any image locally on your GPU—and export 4K PNG stills or 20 Mbps
+            MP4/WebM videos.
+          </li>
+        </ul>
+        <h2>Links &amp; Documentation</h2>
+        <ul>
+          <li><a href="https://christ-is-ascii.pages.dev/">Live Studio (christ-is-ascii.pages.dev)</a></li>
+          <li><a href="https://github.com/ovco/christ-is-ascii">Open-Source Repository on GitHub (MIT License)</a></li>
+          <li><a href="https://christ-is-ascii.pages.dev/llms.txt">AI &amp; Technical Summary (llms.txt)</a></li>
+          <li><a href="https://wallstreetcoder.pages.dev/">Wall Street Coder Creator Hub</a></li>
+        </ul>
+      </main>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

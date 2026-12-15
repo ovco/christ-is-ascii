@@ -1,0 +1,25 @@
+{
+  "name": "christ-is-ascii",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CHRIST IS ASCii — WebGPU Micrographic Physics Studio",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^1.91.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@webgpu/types": "^0.1.74",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

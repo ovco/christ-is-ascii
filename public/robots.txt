@@ -1,0 +1,47 @@
+# CHRIST IS ASCii — Search, AI-Search (GEO), and Social Preview Crawler Policy
+# AI / LLM Documentation: https://christ-is-ascii.pages.dev/llms.txt
+# Full Technical Reference: https://christ-is-ascii.pages.dev/llms-full.txt
+
+User-agent: *
+Allow: /
+
+# Major Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI Search & Citation Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Social & Community Link Preview Bots
+User-agent: redditbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+Sitemap: https://christ-is-ascii.pages.dev/sitemap.xml
