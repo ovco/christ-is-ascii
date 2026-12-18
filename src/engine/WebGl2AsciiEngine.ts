@@ -1506,6 +1506,8 @@ export class WebGl2AsciiEngine implements IAsciiEngine {
     const flipIdlePull = Math.pow(0.88, dt60);
     const flipRiseRate = 1 - Math.pow(0.6, dt60);
     const flipFallRate = 1 - Math.pow(0.86, dt60);
+    const flipHDecay = Math.pow(0.82, dt60);
+    const flipVDecay = Math.pow(0.78, dt60);
     const flipRotBlend = Math.min(1, dt60 * 0.26);
 
     // Precompute Crumble constants
@@ -1615,22 +1617,30 @@ export class WebGl2AsciiEngine implements IAsciiEngine {
         const fluidDye = fluidScratch[2];
         const fluidCurl = fluidScratch[3];
 
+        const prevDispLen = Math.hypot(prevDx, prevDy);
+        const rFrac = clamp(prevDispLen / Math.max(maxFlipDisp, 0.001), 0, 1.25);
+        const rDirX = prevDispLen > 0.0001 ? prevDx / prevDispLen : 0;
+        const rDirY = prevDispLen > 0.0001 ? prevDy / prevDispLen : 0;
+        const advScale = (0.34 + dispEase * 1.45) * (0.8 + 0.2 * invMass);
+
         // Classic Bridson Hybrid PIC/FLIP update (flipRatio = 0.86)
         const vPartPrevX = this.slopeX[i] * 320;
         const vPartPrevY = this.slopeY[i] * 320;
         const vFlipX = vPartPrevX + (vGridNewX - vGridOldX);
         const vFlipY = vPartPrevY + (vGridNewY - vGridOldY);
         const massGain = 0.94 + 0.06 * invMass;
-        const tetherMul = flipTetherK * safeDt * 6.5;
+        const cushionK = flipTetherK * (1 + 1.8 * rFrac * rFrac);
+        const tetherStep = Math.min(cushionK * safeDt * 6.0, 0.32 / Math.max(safeDt * advScale, 0.001));
 
-        let vPartX = (mix(vGridNewX, vFlipX, 0.86) * massGain - prevDx * tetherMul) * flipViscous;
-        let vPartY = (mix(vGridNewY, vFlipY, 0.86) * massGain - prevDy * tetherMul) * flipViscous;
+        let vPartX = (mix(vGridNewX, vFlipX, 0.86) * massGain - prevDx * tetherStep) * flipViscous;
+        let vPartY = (mix(vGridNewY, vFlipY, 0.86) * massGain - prevDy * tetherStep) * flipViscous;
 
         // Sub-grid multi-scale Kolmogorov curl turbulence (micro 2.63x + fine 6.19x below 128x96 Eulerian grid)
-        // Strictly gated by active particle motion & turbParam so resting artwork stays 100% glass-still!
+        // Strictly gated by active particle motion, turbParam, and outer boundary cushion fade
         const gridSpd = Math.hypot(vGridNewX, vGridNewY);
         const preSpeedPx = Math.hypot(vPartX, vPartY);
         const flipActiveGate = smoothstep(3.0, 52.0, preSpeedPx + gridSpd * 0.8 + fluidDye * 28.0);
+        const curlBoundaryFade = 1.0 - smoothstep(0.65, 0.98, rFrac);
         let flipBaseVort = 0;
         if (turbParam > 0.005 && flipActiveGate > 0.001) {
           evalMultiNoise(
@@ -1639,32 +1649,67 @@ export class WebGl2AsciiEngine implements IAsciiEngine {
             noiseTime,
             mnScratch
           );
-          const subGridGain = (38.0 + 135.0 * turbParam) * (0.45 + 0.55 * strCurve) * flipActiveGate * invMass;
-          const subStep = subGridGain * safeDt * 5.5;
-          vPartX += mnScratch.subCx * subStep;
-          vPartY += mnScratch.subCy * subStep;
+          if (curlBoundaryFade > 0.001) {
+            const subGridGain =
+              (38.0 + 135.0 * turbParam) * (0.45 + 0.55 * strCurve) * flipActiveGate * curlBoundaryFade * invMass;
+            const subStep = subGridGain * safeDt * 5.5;
+            vPartX += mnScratch.subCx * subStep;
+            vPartY += mnScratch.subCy * subStep;
+          }
           flipBaseVort = mnScratch.vort;
         }
-        vPartX = clamp(vPartX, -900, 900);
-        vPartY = clamp(vPartY, -900, 900);
 
-        const advScale = (0.34 + dispEase * 1.45) * (0.8 + 0.2 * invMass);
+        // C1-smooth Lagrangian radial soft cushion: smoothly brake only outward radial velocity near maxFlipDisp
+        if (prevDispLen > 0.0001) {
+          const vRad = vPartX * rDirX + vPartY * rDirY;
+          if (vRad > 0) {
+            const vTanX = vPartX - rDirX * vRad;
+            const vTanY = vPartY - rDirY * vRad;
+            const outBrake = 1.0 - smoothstep(0.58, 0.98, rFrac);
+            vPartX = vTanX + rDirX * (vRad * outBrake);
+            vPartY = vTanY + rDirY * (vRad * outBrake);
+          }
+        }
+
+        // Smooth isotropic radial speed ceiling (860 px/s, well within +/-896 px/s slope storage)
+        const softSpeedStart = 720.0;
+        const maxSpeedPx = 860.0;
+        const rawSpd = Math.hypot(vPartX, vPartY);
+        if (rawSpd > softSpeedStart) {
+          const speedSpan = maxSpeedPx - softSpeedStart;
+          const cappedSpd = softSpeedStart + speedSpan * Math.tanh((rawSpd - softSpeedStart) / speedSpan);
+          const scaleSpd = cappedSpd / Math.max(rawSpd, 0.0001);
+          vPartX *= scaleSpd;
+          vPartY *= scaleSpd;
+        }
+
         let nextDx = prevDx + vPartX * safeDt * advScale;
         let nextDy = prevDy + vPartY * safeDt * advScale;
+
+        // Monotonic continuous safety wall (zero backward jump) with outward radial velocity projection
         const dLen = Math.hypot(nextDx, nextDy);
         if (dLen > maxFlipDisp) {
-          const sat = (maxFlipDisp * Math.tanh(dLen / Math.max(maxFlipDisp, 0.001))) / dLen;
-          nextDx *= sat;
-          nextDy *= sat;
-        }
-        const partSpd = Math.hypot(vPartX, vPartY);
-        if (gridSpd < 1.5 && partSpd < 2.5) {
-          nextDx *= flipIdlePull;
-          nextDy *= flipIdlePull;
+          const invLen = 1 / Math.max(dLen, 0.0001);
+          const nDirX = nextDx * invLen;
+          const nDirY = nextDy * invLen;
+          nextDx = nDirX * maxFlipDisp;
+          nextDy = nDirY * maxFlipDisp;
+          const outV = vPartX * nDirX + vPartY * nDirY;
+          if (outV > 0) {
+            vPartX -= nDirX * outV;
+            vPartY -= nDirY * outV;
+          }
         }
 
-        const slipSx = clamp(vPartX / 320, -1.4, 1.4);
-        const slipSy = clamp(vPartY / 320, -1.4, 1.4);
+        // C1-smooth idle return blend so resting particles glide gracefully home with zero sudden cliff
+        const partSpd = Math.hypot(vPartX, vPartY);
+        const restBlend = (1.0 - smoothstep(0.8, 10.0, gridSpd)) * (1.0 - smoothstep(1.2, 14.0, partSpd));
+        const idleMul = mix(1.0, flipIdlePull, restBlend);
+        nextDx *= idleMul;
+        nextDy *= idleMul;
+
+        const slipSx = clamp(vPartX / 320, -2.8, 2.8);
+        const slipSy = clamp(vPartY / 320, -2.8, 2.8);
         const vortTarget = clamp(fluidCurl * 0.16 + flipBaseVort * turbParam * 0.42 * flipActiveGate, -2.5, 2.5);
         const nextVort = this.vorticity[i] + (vortTarget - this.vorticity[i]) * flipRotBlend;
         const targetRot = clamp(
@@ -1703,8 +1748,8 @@ export class WebGl2AsciiEngine implements IAsciiEngine {
           this.rot[i] = 0;
           this.vorticity[i] = 0;
         } else {
-          hNext[i] = hPrev[i] * Math.pow(0.82, dt60);
-          vNext[i] = vPrev[i] * Math.pow(0.78, dt60);
+          hNext[i] = hPrev[i] * flipHDecay;
+          vNext[i] = vPrev[i] * flipVDecay;
           this.slopeX[i] = slipSx;
           this.slopeY[i] = slipSy;
           this.energy[i] = nextEn;

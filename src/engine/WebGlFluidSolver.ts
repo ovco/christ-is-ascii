@@ -101,10 +101,11 @@ void main() {
 
   if (uUseP2G != 0) {
     vec4 p2g = texture(uP2G, vUv);
-    if (p2g.z > 0.005) {
+    if (p2g.z > 0.0001) {
+      vec2 p2gVel = clampVel(p2g.xy, 32.0);
       float blendW = clamp(p2g.z, 0.0, 0.24);
-      nextVel = mix(nextVel, p2g.xy, blendW);
-      nextDye = max(nextDye, clamp(length(p2g.xy) * 0.014, 0.0, 0.55));
+      nextVel = mix(nextVel, p2gVel, blendW);
+      nextDye = max(nextDye, clamp(length(p2gVel) * 0.014, 0.0, 0.55) * smoothstep(0.0, 0.08, blendW));
     }
   }
 
@@ -934,25 +935,74 @@ export class WebGlFluidSolver {
       const vxPx = slopeX[i] * 320;
       const vyPx = slopeY[i] * 320;
       const speedSq = vxPx * vxPx + vyPx * vyPx;
-      if (speedSq < 16) continue;
+      if (speedSq <= 4) continue;
 
-      const gx = Math.floor((homeX[i] + dispX[i]) * pxToGridX);
-      const gy = Math.floor((homeY[i] + dispY[i]) * pxToGridY);
-      if (gx < 1 || gx >= w - 1 || gy < 1 || gy >= h - 1) continue;
+      const speed = Math.sqrt(speedSq);
+      const st = speed >= 32 ? 1 : (speed - 2) / 30;
+      const weight = st * st * (3 - 2 * st);
+      if (weight <= 0.0001) continue;
 
-      const idx4 = (gy * w + gx) * 4;
-      const weight = Math.min(1, Math.sqrt(speedSq) / 90);
-      p2g[idx4] += vxPx * pxToGridX * weight;
-      p2g[idx4 + 1] += vyPx * pxToGridY * weight;
-      p2g[idx4 + 2] += weight;
+      const fxGrid = (homeX[i] + dispX[i]) * pxToGridX - 0.5;
+      const fyGrid = (homeY[i] + dispY[i]) * pxToGridY - 0.5;
+      const x0 = Math.floor(fxGrid);
+      const y0 = Math.floor(fyGrid);
+      const x1 = x0 + 1;
+      const y1 = y0 + 1;
+      const tx = fxGrid - x0;
+      const ty = fyGrid - y0;
+      const vxGrid = vxPx * pxToGridX;
+      const vyGrid = vyPx * pxToGridY;
+
+      if (y0 >= 1 && y0 < h - 1) {
+        const row0 = y0 * w;
+        if (x0 >= 1 && x0 < w - 1) {
+          const w00 = weight * (1 - tx) * (1 - ty);
+          const idx00 = (row0 + x0) * 4;
+          p2g[idx00] += vxGrid * w00;
+          p2g[idx00 + 1] += vyGrid * w00;
+          p2g[idx00 + 2] += w00;
+        }
+        if (x1 >= 1 && x1 < w - 1) {
+          const w10 = weight * tx * (1 - ty);
+          const idx10 = (row0 + x1) * 4;
+          p2g[idx10] += vxGrid * w10;
+          p2g[idx10 + 1] += vyGrid * w10;
+          p2g[idx10 + 2] += w10;
+        }
+      }
+      if (y1 >= 1 && y1 < h - 1) {
+        const row1 = y1 * w;
+        if (x0 >= 1 && x0 < w - 1) {
+          const w01 = weight * (1 - tx) * ty;
+          const idx01 = (row1 + x0) * 4;
+          p2g[idx01] += vxGrid * w01;
+          p2g[idx01 + 1] += vyGrid * w01;
+          p2g[idx01 + 2] += w01;
+        }
+        if (x1 >= 1 && x1 < w - 1) {
+          const w11 = weight * tx * ty;
+          const idx11 = (row1 + x1) * 4;
+          p2g[idx11] += vxGrid * w11;
+          p2g[idx11 + 1] += vyGrid * w11;
+          p2g[idx11 + 2] += w11;
+        }
+      }
     }
 
     for (let i = 0; i < FLUID_GRID_CELLS; i++) {
       const idx4 = i * 4;
       const wSum = p2g[idx4 + 2];
-      if (wSum > 0.001) {
-        p2g[idx4] /= wSum;
-        p2g[idx4 + 1] /= wSum;
+      if (wSum > 0.0001) {
+        let vx = p2g[idx4] / wSum;
+        let vy = p2g[idx4 + 1] / wSum;
+        const mag = Math.hypot(vx, vy);
+        if (mag > 32) {
+          const inv = 32 / mag;
+          vx *= inv;
+          vy *= inv;
+        }
+        p2g[idx4] = vx;
+        p2g[idx4 + 1] = vy;
         p2g[idx4 + 2] = Math.min(0.24, wSum * 0.045);
       }
     }

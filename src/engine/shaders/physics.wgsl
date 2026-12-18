@@ -589,7 +589,7 @@ fn cs_physics(@builtin(global_invocation_id) gid: vec3u) {
       return;
     }
 
-    // Sample Eulerian fluid grid at glyph's current displaced particle position (Lagrangian G2P!)
+    // Sample Eulerian fluid grid at glyph's current displaced particle position (Lagrangian G2P)
     let samplePos = clamp(base.homePos + prev.disp, vec2f(0.0, 0.0), simSize);
     let sampleUv = samplePos / simSize;
     let fSample = sampleFluidField(sampleUv);
@@ -598,44 +598,76 @@ fn cs_physics(@builtin(global_invocation_id) gid: vec3u) {
     let fluidDye = fSample.z;
     let fluidCurl = fSample.w;
 
+    let maxFlipDisp = u.cellPx * (0.85 + dispParam * 8.4);
+    let prevDispLen = length(prev.disp);
+    let rFrac = clamp(prevDispLen / max(maxFlipDisp, 0.001), 0.0, 1.25);
+    let rDir = select(vec2f(0.0, 0.0), prev.disp / max(prevDispLen, 0.0001), prevDispLen > 0.0001);
+    let advScale = (0.34 + dispEase * 1.45) * (0.80 + 0.20 * invMass);
+
     // Classic Bridson Hybrid PIC/FLIP update (flipRatio = 0.86)
     let vPartPrev = prev.slope * 320.0;
     let vPic = vGridNewPx;
     let vFlip = vPartPrev + (vGridNewPx - vGridOldPx);
     var vParticle = mix(vPic, vFlip, 0.86);
 
-    // Subtle stochastic per-cell mass individuality + smooth viscous damping + sacred-mosaic tether
+    // Subtle stochastic per-cell mass individuality, smooth viscous damping, and progressive outer cushion tether
     let viscous = pow(mix(0.925, 0.986, fluidT), dt60);
     let tetherK = mix(5.8, 1.95, fluidT) * (0.72 + 0.50 * (1.0 - dispParam));
-    vParticle = (vParticle * (0.94 + 0.06 * invMass) - prev.disp * (tetherK * dt * 6.5)) * viscous;
+    let cushionK = tetherK * (1.0 + 1.8 * rFrac * rFrac);
+    let tetherStep = min(cushionK * dt * 6.0, 0.32 / max(dt * advScale, 0.001));
+    vParticle = (vParticle * (0.94 + 0.06 * invMass) - prev.disp * tetherStep) * viscous;
 
     // Sub-grid multi-scale Kolmogorov curl turbulence (micro 2.63x + hyper-fine 6.19x below 128x96 Eulerian grid)
-    // Strictly gated by active particle motion & turbParam so resting artwork stays 100% glass-still!
+    // Strictly gated by active particle motion, turbParam, and outer boundary cushion fade so resting artwork stays glass-still
+    let gridSpd = length(vGridNewPx);
     let preSpeedPx = length(vParticle);
-    let flipActiveGate = smoothstep(3.0, 52.0, preSpeedPx + length(vGridNewPx) * 0.8 + fluidDye * 28.0);
-    if (turbParam > 0.005 && flipActiveGate > 0.001) {
-      let subGridGain = (38.0 + 135.0 * turbParam) * (0.45 + 0.55 * strCurve) * flipActiveGate * invMass;
+    let flipActiveGate = smoothstep(3.0, 52.0, preSpeedPx + gridSpd * 0.8 + fluidDye * 28.0);
+    let curlBoundaryFade = 1.0 - smoothstep(0.65, 0.98, rFrac);
+    if (turbParam > 0.005 && flipActiveGate > 0.001 && curlBoundaryFade > 0.001) {
+      let subGridGain = (38.0 + 135.0 * turbParam) * (0.45 + 0.55 * strCurve) * flipActiveGate * curlBoundaryFade * invMass;
       vParticle = vParticle + subCurl * (subGridGain * dt * 5.5);
     }
-    vParticle = clamp(vParticle, vec2f(-900.0), vec2f(900.0));
 
-    let advScale = (0.34 + dispEase * 1.45) * (0.80 + 0.20 * invMass);
+    // C1-smooth Lagrangian radial soft cushion: smoothly brake only outward radial velocity near maxFlipDisp
+    // so tangential swirling glides along the perimeter and inward return flows freely
+    if (prevDispLen > 0.0001) {
+      let vRad = dot(vParticle, rDir);
+      if (vRad > 0.0) {
+        let vTan = vParticle - rDir * vRad;
+        let outBrake = 1.0 - smoothstep(0.58, 0.98, rFrac);
+        vParticle = vTan + rDir * (vRad * outBrake);
+      }
+    }
+
+    // Smooth isotropic radial speed ceiling (860 px/s, well within +/-896 px/s slope storage for zero frame truncation)
+    let softSpeedStart = 720.0;
+    let maxSpeedPx = 860.0;
+    let rawSpd = length(vParticle);
+    if (rawSpd > softSpeedStart) {
+      let speedSpan = maxSpeedPx - softSpeedStart;
+      let cappedSpd = softSpeedStart + speedSpan * tanh((rawSpd - softSpeedStart) / speedSpan);
+      vParticle = vParticle * (cappedSpd / max(rawSpd, 0.0001));
+    }
+
     var nextDisp = prev.disp + vParticle * (dt * advScale);
 
-    let maxFlipDisp = u.cellPx * (0.85 + dispParam * 8.4);
+    // Monotonic continuous safety wall (zero backward jump) with outward radial velocity projection
     let dLen = length(nextDisp);
     if (dLen > maxFlipDisp) {
-      let sat = maxFlipDisp * tanh(dLen / max(maxFlipDisp, 0.001));
-      nextDisp = nextDisp * (sat / max(dLen, 0.0001));
+      let nDir = nextDisp / max(dLen, 0.0001);
+      nextDisp = nDir * maxFlipDisp;
+      let outV = dot(vParticle, nDir);
+      if (outV > 0.0) {
+        vParticle = vParticle - nDir * outV;
+      }
     }
 
-    // Gently pull idle near-zero particles home so resting artwork stays glass-crisp
-    if (length(vGridNewPx) < 1.5 && length(vParticle) < 2.5) {
-      nextDisp = nextDisp * pow(0.88, dt60);
-    }
-
+    // C1-smooth idle return blend so resting particles glide gracefully home with zero sudden cliff
     let speedPx = length(vParticle);
-    let slipSlope = clamp(vParticle / 320.0, vec2f(-1.4), vec2f(1.4));
+    let restBlend = (1.0 - smoothstep(0.8, 10.0, gridSpd)) * (1.0 - smoothstep(1.2, 14.0, speedPx));
+    nextDisp = nextDisp * mix(1.0, pow(0.88, dt60), restBlend);
+
+    let slipSlope = clamp(vParticle / 320.0, vec2f(-2.8), vec2f(2.8));
     let vortTarget = clamp(fluidCurl * 0.16 + baseVort * turbParam * 0.42 * flipActiveGate, -2.5, 2.5);
     let nextVort = mix(prev.vorticity, vortTarget, min(1.0, dt60 * 0.26));
     let targetRot = clamp(nextVort * (0.14 + dispParam * 0.24) * clamp(speedPx / 120.0, 0.0, 1.0), -0.38, 0.38);

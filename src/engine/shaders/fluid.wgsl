@@ -318,18 +318,19 @@ fn cs_advect(@builtin(global_invocation_id) gid: vec3u) {
         let st = cellStates[cIdx];
         let pVelPx = st.slope * 320.0;
         let speed = length(pVelPx);
-        if (speed > 4.0) {
-          let w = select(0.55, 1.0, ox == 0 && oy == 0) * clamp(speed / 90.0, 0.15, 1.0);
+        let speedW = smoothstep(2.0, 32.0, speed);
+        if (speedW > 0.0001) {
+          let w = select(0.55, 1.0, ox == 0 && oy == 0) * speedW;
           sumVel = sumVel + (pVelPx * pxToGrid) * w;
           sumW = sumW + w;
         }
       }
     }
-    if (sumW > 0.01) {
-      let p2gVel = sumVel / sumW;
+    if (sumW > 0.0001) {
+      let p2gVel = clampVel(sumVel / sumW, 32.0);
       let blendP2G = clamp(sumW * 0.045, 0.0, 0.24);
       nextVel = mix(nextVel, p2gVel, blendP2G);
-      nextDye = max(nextDye, clamp(length(p2gVel) * 0.014, 0.0, 0.55));
+      nextDye = max(nextDye, clamp(length(p2gVel) * 0.014, 0.0, 0.55) * smoothstep(0.0, 0.08, blendP2G));
     }
   }
 
