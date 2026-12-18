@@ -12,6 +12,18 @@ import type {
 
 export const DEFAULT_PRESET_ID = 'sinai-christ-pantocrator';
 
+// Matches CSS @media (max-width: 1024px) in src/index.css exactly
+export const COMPACT_BREAKPOINT_PX = 1024;
+export const COMPACT_VIEWPORT_QUERY = `(max-width: ${COMPACT_BREAKPOINT_PX}px)`;
+
+export function isCompactViewport(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (typeof window.matchMedia === 'function') {
+    return window.matchMedia(COMPACT_VIEWPORT_QUERY).matches;
+  }
+  return window.innerWidth <= COMPACT_BREAKPOINT_PX;
+}
+
 export const DEFAULT_CONFIG: AsciiConfig = {
   cellSize: 6,
   ditherMode: 'bayer8',

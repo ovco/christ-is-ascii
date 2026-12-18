@@ -11,6 +11,8 @@ import { Toast, type ToastMessage } from './components/Toast';
 import { TopBar } from './components/TopBar';
 import {
   BRUSH_SHAPES,
+  COMPACT_BREAKPOINT_PX,
+  COMPACT_VIEWPORT_QUERY,
   DEFAULT_CONFIG,
   DEFAULT_PRESET_ID,
   DITHER_MODES,
@@ -25,6 +27,7 @@ import {
   getForceOption,
   getGlyphSetLabel,
   getIntensityMacro,
+  isCompactViewport,
 } from './config/defaults';
 import { PALETTE_FAMILIES, getPalette, hexToRgb } from './config/palettes';
 import { createAsciiEngine } from './engine/createEngine';
@@ -197,12 +200,12 @@ export function App() {
   const [bootStatus, setBootStatus] = useState('INITIALIZING WEBGPU PIPELINE…');
   const [telemetry, setTelemetry] = useState<EngineTelemetry>(INITIAL_TELEMETRY);
 
-  const [leftDockOpen, setLeftDockOpen] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth > 1024 : true
-  );
-  const [rightDockOpen, setRightDockOpen] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.innerWidth > 1024 : true
-  );
+  const [leftDockOpen, setLeftDockOpen] = useState<boolean>(() => !isCompactViewport());
+  const [rightDockOpen, setRightDockOpen] = useState<boolean>(() => !isCompactViewport());
+  const wasCompactViewportRef = useRef<boolean | null>(null);
+  if (wasCompactViewportRef.current === null) {
+    wasCompactViewportRef.current = isCompactViewport();
+  }
   const [isZen, setIsZen] = useState(false);
   const [captureOpen, setCaptureOpen] = useState(false);
   const [brushMenuPos, setBrushMenuPos] = useState<{ x: number; y: number } | null>(null);
@@ -309,6 +312,53 @@ export function App() {
       colorSchemeMeta.setAttribute('content', isLight ? 'light' : 'dark');
     }
   }, [config.paletteId, config.themeMode]);
+
+  // Sync sidebars on compact/desktop breakpoint crossings matching @media (max-width: 1024px)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const mql =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia(COMPACT_VIEWPORT_QUERY)
+        : null;
+
+    const syncViewportDocks = () => {
+      const compactNow = mql ? mql.matches : window.innerWidth <= COMPACT_BREAKPOINT_PX;
+      if (compactNow === wasCompactViewportRef.current) {
+        return;
+      }
+      wasCompactViewportRef.current = compactNow;
+      if (compactNow) {
+        setLeftDockOpen(false);
+        setRightDockOpen(false);
+      } else {
+        setLeftDockOpen(true);
+        setRightDockOpen(true);
+      }
+    };
+
+    syncViewportDocks();
+
+    if (mql) {
+      if (typeof mql.addEventListener === 'function') {
+        mql.addEventListener('change', syncViewportDocks);
+      } else if (typeof mql.addListener === 'function') {
+        mql.addListener(syncViewportDocks);
+      }
+    }
+    window.addEventListener('resize', syncViewportDocks, { passive: true });
+
+    return () => {
+      if (mql) {
+        if (typeof mql.removeEventListener === 'function') {
+          mql.removeEventListener('change', syncViewportDocks);
+        } else if (typeof mql.removeListener === 'function') {
+          mql.removeListener(syncViewportDocks);
+        }
+      }
+      window.removeEventListener('resize', syncViewportDocks);
+    };
+  }, []);
 
   // Push config updates live into GPU engine
   useEffect(() => {
@@ -626,7 +676,7 @@ export function App() {
   const handleToggleLeftDock = useCallback(() => {
     setLeftDockOpen((open) => {
       const next = !open;
-      if (next && typeof window !== 'undefined' && window.innerWidth <= 1024) {
+      if (next && isCompactViewport()) {
         setRightDockOpen(false);
       }
       return next;
@@ -636,7 +686,7 @@ export function App() {
   const handleToggleRightDock = useCallback(() => {
     setRightDockOpen((open) => {
       const next = !open;
-      if (next && typeof window !== 'undefined' && window.innerWidth <= 1024) {
+      if (next && isCompactViewport()) {
         setLeftDockOpen(false);
       }
       return next;

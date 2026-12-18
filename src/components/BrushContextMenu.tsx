@@ -10,6 +10,7 @@ import {
   getForceOption,
   getIntensityMacro,
   getTurbulenceMacro,
+  isCompactViewport,
 } from '../config/defaults';
 import { getPalette } from '../config/palettes';
 import type { AsciiConfig, BrushShape, ForceMode } from '../types';
@@ -1266,7 +1267,7 @@ function computeClampedPosition(
 
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const isDesktop = vw > 1024;
+  const isDesktop = !isCompactViewport();
 
   let leftDockWidth = 224;
   let rightDockWidth = 356;
